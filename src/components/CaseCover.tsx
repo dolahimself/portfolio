@@ -1,0 +1,29 @@
+import type { CaseStudyMeta } from '../lib/case-studies'
+
+// Muted tones for placeholder covers until real thumbnails are added.
+const tones = ['#1f2a2e', '#3b3a36', '#006cff', '#2e3a4f', '#4a3b4f', '#2f4a3f']
+
+/** Project thumbnail, or a quiet placeholder tile when no `cover` is set yet. */
+export function CaseCover({ study, index = 0 }: { study: CaseStudyMeta; index?: number }) {
+  if (study.cover) {
+    return (
+      <img
+        src={study.cover}
+        alt=""
+        loading="lazy"
+        draggable={false}
+        className="size-full object-cover"
+      />
+    )
+  }
+  return (
+    <div
+      aria-hidden="true"
+      className="flex size-full flex-col items-center justify-center p-6 text-center text-white"
+      style={{ backgroundColor: tones[index % tones.length] }}
+    >
+      <span className="text-[11px] tracking-[0.18em] text-white/60 uppercase">{study.company}</span>
+      <span className="mt-2 max-w-[80%] text-lg leading-snug font-semibold">{study.title}</span>
+    </div>
+  )
+}

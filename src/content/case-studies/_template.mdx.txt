@@ -1,0 +1,47 @@
+---
+title: Outcome-first title (e.g. "Cutting checkout drop-off with a redesigned payment flow")
+slug: kebab-case-slug
+company: Company or context (shown above the title on cards)
+cover: /work/your-slug.jpg  # 3:2 image in public/work, optional
+# canvas: { x: 760, y: 0, w: 380 }  # optional position on /canvas
+summary: One sentence. The problem and what changed.
+outcome: The headline result, as a metric or a clear before/after.
+role: Your role (e.g. Lead UX researcher & designer)
+team: Who you worked with
+timeline: e.g. 8 weeks, 2025
+methods: [User interviews, Usability testing]
+tracks: [research, design]  # any of: ai, design, research, engineering, mobile
+order: 99
+nda: false
+draft: true
+---
+
+{/* Structure follows NN/g's seven elements. Use headings that state a finding or decision. */}
+
+## The problem
+
+What was wrong, for whom, and why it mattered to the business.
+
+## My role
+
+What you owned, who you collaborated with, and the constraints.
+
+## How I got there
+
+Methods and why you chose them. Sample sizes. Study plan, synthesis artifacts, key quotes.
+
+## What we decided, and what we didn't
+
+Options you explored, the trade-offs, and the concepts you rejected and why.
+
+## The solution
+
+How the design solved the problem. Show the final work.
+
+## Impact
+
+User and business results. If there are no metrics, use qualitative before/after evidence.
+
+## What I learned
+
+What you'd do differently with more time or resources.

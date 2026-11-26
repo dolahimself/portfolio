@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --color-paper: #ffffff;
+  --color-ink: #1a1a1a;
+  --color-body: #444444;
+  --color-muted: #6b6b6b;
+  --color-line: #e6e6e6;
+  /* Brand blue. #006cff passes WCAG AA (4.6:1) as text on white.
+     `accent-light` is for blue on dark backgrounds; `accent-tint` for light blue surfaces. */
+  --color-accent: #006cff;
+  --color-accent-light: #4d9aff;
+  --color-accent-tint: #e6f0ff;
+  --color-canvas: #f6f5f2;
+  --color-canvas-dot: #cfcbc2;
+
+  /* One typeface everywhere: Atkinson Hyperlegible Next (variable, 200–800, with italics). */
+  --font-sans:
+    'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-sans);
+  --font-serif: var(--font-sans);
+  --font-mono:
+    'Atkinson Hyperlegible Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    --header-h: 4rem;
+  }
+  @media (min-width: 48rem) {
+    :root {
+      --header-h: 90px;
+    }
+  }
+
+  html {
+    @apply bg-paper font-sans text-base leading-relaxed text-body antialiased;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-ink;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+/* Radar charts grow out from the centre when the page loads. */
+@keyframes radar-in {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+.radar-shape {
+  animation: radar-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}

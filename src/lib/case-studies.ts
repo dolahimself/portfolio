@@ -1,0 +1,63 @@
+import type { ComponentType } from 'react'
+
+export const tracks = ['ai', 'design', 'research', 'engineering', 'mobile'] as const
+export type Track = (typeof tracks)[number]
+
+export const trackLabels: Record<Track, string> = {
+  ai: 'AI',
+  design: 'Design',
+  research: 'Research',
+  engineering: 'Engineering',
+  mobile: 'Mobile',
+}
+
+export interface CaseStudyMeta {
+  title: string
+  slug: string
+  /** Company or context, shown above the title on cards (e.g. "OmniRetail"). */
+  company: string
+  /** One sentence: the problem and what changed. */
+  summary: string
+  /** Outcome-first line for skimmers (metric, or qualitative before/after). */
+  outcome: string
+  role: string
+  team?: string
+  timeline: string
+  methods: string[]
+  tracks: Track[]
+  order: number
+  /** Thumbnail in /public, e.g. /work/omnipay.jpg (3:2 works best). */
+  cover?: string
+  /** Optional position on the /canvas page, in canvas pixels. Omit for auto layout. */
+  canvas?: { x: number; y: number; w?: number }
+  /** Confidential work: summarised, details available on request. */
+  nda?: boolean
+  /** Drafts show in dev only. */
+  draft?: boolean
+}
+
+export interface CaseStudy extends CaseStudyMeta {
+  Content: ComponentType
+}
+
+interface MdxModule {
+  default: ComponentType
+  frontmatter: CaseStudyMeta
+}
+
+const modules = import.meta.glob<MdxModule>('../content/case-studies/*.mdx', { eager: true })
+
+export const caseStudies: CaseStudy[] = Object.values(modules)
+  .map((mod) => ({ ...mod.frontmatter, Content: mod.default }))
+  .filter((study) => import.meta.env.DEV || !study.draft)
+  .sort((a, b) => a.order - b.order)
+
+export function getCaseStudy(slug: string | undefined): CaseStudy | undefined {
+  return caseStudies.find((study) => study.slug === slug)
+}
+
+export function getNextCaseStudy(slug: string): CaseStudy | undefined {
+  const index = caseStudies.findIndex((study) => study.slug === slug)
+  if (index === -1 || caseStudies.length < 2) return undefined
+  return caseStudies[(index + 1) % caseStudies.length]
+}

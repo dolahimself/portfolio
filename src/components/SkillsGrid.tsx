@@ -21,7 +21,7 @@ export function SkillsGrid() {
               title={group.title}
               axes={group.chart}
               scale={chartScale}
-              className="mx-auto mt-4 max-w-[340px]"
+              className="mx-auto mt-4 max-w-85"
             />
             <ul className="mt-6 space-y-3 text-center">
               {group.skills.map((skill) => (

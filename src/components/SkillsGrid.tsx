@@ -1,10 +1,13 @@
-import { chartNote, chartScale, skillGroups } from '../content/skills'
-import { RadarChart } from './RadarChart'
+import { chartScale, skillGroups } from "../content/skills";
+import { RadarChart } from "./RadarChart";
 
 export function SkillsGrid() {
   return (
     <section aria-labelledby="skills-heading" className="pt-20">
-      <h2 id="skills-heading" className="text-center text-4xl font-bold tracking-[-0.02em]">
+      <h2
+        id="skills-heading"
+        className="text-center text-4xl font-bold tracking-[-0.02em]"
+      >
         Skills
       </h2>
       {/* {chartNote && <p className="mt-2 text-sm text-muted">{chartNote}</p>} */}
@@ -25,7 +28,9 @@ export function SkillsGrid() {
                 <li key={skill.name}>
                   <span className="font-semibold text-ink">{skill.name}</span>
                   {skill.evidence && (
-                    <span className="block text-sm text-muted">{skill.evidence}</span>
+                    <span className="block text-sm text-muted">
+                      {skill.evidence}
+                    </span>
                   )}
                 </li>
               ))}
@@ -34,5 +39,5 @@ export function SkillsGrid() {
         ))}
       </div>
     </section>
-  )
+  );
 }

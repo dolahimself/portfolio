@@ -67,10 +67,16 @@ export const skillGroups: SkillGroup[] = [
       { label: 'AWS', level: 3.5 },
     ],
     skills: [
-      { name: 'React & React Native', evidence: 'Built OmniPay from scratch' },
+      {
+        name: 'React & React Native',
+        evidence: 'Built OmniPay: 120K+ users, 4.8★ App Store rating',
+      },
       { name: 'Shared SDKs & component libraries', evidence: 'Used across OmniRetail apps' },
       { name: 'CI/CD & release pipelines', evidence: 'npm and app store publishing' },
-      { name: 'Mobile team leadership', evidence: 'Lead Mobile Engineer, OmniRetail' },
+      {
+        name: 'Mobile team leadership',
+        evidence: 'Mentored 2 engineers to mid-level within a year',
+      },
       { name: 'AI-assisted workflows' },
     ],
   },

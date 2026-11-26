@@ -12,7 +12,7 @@ const links = [
 
 // Matches ryanbreaultux.com: 12px links with ~1.5px tracking, 20px apart.
 const linkClass =
-  'font-display text-xs tracking-[0.12em] text-ink transition-colors hover:text-accent'
+  'font-display text-xs uppercase tracking-[0.125em] text-ink transition-colors hover:text-accent'
 
 function NavItems({ vertical = false }: { vertical?: boolean }) {
   return (

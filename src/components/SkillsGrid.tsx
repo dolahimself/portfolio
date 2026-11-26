@@ -3,11 +3,11 @@ import { RadarChart } from './RadarChart'
 
 export function SkillsGrid() {
   return (
-    <section aria-labelledby="skills-heading" className="mt-20 border-t border-line pt-14">
+    <section aria-labelledby="skills-heading" className="pt-20">
       <h2 id="skills-heading" className="text-center text-4xl font-bold tracking-[-0.02em]">
         Skills
       </h2>
-  
+      {/* {chartNote && <p className="mt-2 text-sm text-muted">{chartNote}</p>} */}
       <div className="mt-10 grid gap-x-10 gap-y-16 md:grid-cols-3">
         {skillGroups.map((group) => (
           <div key={group.title} className="flex flex-col items-center">

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { site } from '../content/site'
-import { Logo } from './Logo'
+import { AnimatedLogo } from './AnimatedLogo'
 
 const links = [
   { label: 'Work', to: '/work' },
@@ -74,7 +74,7 @@ export function Header() {
           aria-label={`${site.name}, home`}
           className="text-accent transition-opacity hover:opacity-80"
         >
-          <Logo className="h-[30px] w-auto" />
+          <AnimatedLogo className="h-[30px] w-[97px]" />
         </Link>
         <nav aria-label="Primary" className="hidden md:block">
           <NavItems />

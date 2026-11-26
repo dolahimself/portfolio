@@ -76,9 +76,9 @@ describe('pages', () => {
 })
 
 describe('canvas', () => {
-  it('puts every project on the canvas as a link', () => {
+  it('puts every project on the canvas as a link', async () => {
     renderAt('/canvas')
-    const canvas = screen.getByRole('region', { name: 'Project canvas' })
+    const canvas = await screen.findByRole('region', { name: 'Project canvas' })
     for (const study of caseStudies) {
       expect(
         within(canvas).getByRole('link', { name: `${study.title}, ${study.company}` }),
@@ -89,7 +89,7 @@ describe('canvas', () => {
   it('zooms with the controls and the keyboard', async () => {
     renderAt('/canvas')
     const user = userEvent.setup()
-    const level = screen.getByLabelText('Zoom level')
+    const level = await screen.findByLabelText('Zoom level')
     expect(level).toHaveTextContent('100%')
     await user.click(screen.getByRole('button', { name: 'Zoom in' }))
     expect(level).toHaveTextContent('120%')

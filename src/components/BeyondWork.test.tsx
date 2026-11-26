@@ -21,9 +21,11 @@ describe('Beyond Work', () => {
 })
 
 describe('Music page', () => {
-  it('shows the artistes list first', () => {
+  it('shows the artistes list first', async () => {
     renderAt('/music')
-    expect(screen.getByRole('heading', { level: 1, name: 'All-time top 10' })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'All-time top 10' }),
+    ).toBeInTheDocument()
     expect(screen.getByRole('tab', { name: 'Artistes' })).toHaveAttribute('aria-selected', 'true')
     const items = within(screen.getByRole('list', { name: 'Top 10 artistes' })).getAllByRole(
       'listitem',
@@ -32,9 +34,9 @@ describe('Music page', () => {
     expect(items[0]).toHaveTextContent(topTen.artistes[0]!.title)
   })
 
-  it('links artistes to Spotify in a new tab', () => {
+  it('links artistes to Spotify in a new tab', async () => {
     renderAt('/music')
-    const link = screen.getByRole('link', { name: /^J\. Cole/ })
+    const link = await screen.findByRole('link', { name: /^J\. Cole/ })
     expect(link).toHaveAttribute(
       'href',
       expect.stringMatching(/^https:\/\/open\.spotify\.com\/artist\//),
@@ -45,7 +47,7 @@ describe('Music page', () => {
   it('switches between artistes, songs and albums by click, keys and URL', async () => {
     renderAt('/music')
     const user = userEvent.setup()
-    await user.click(screen.getByRole('tab', { name: 'Songs' }))
+    await user.click(await screen.findByRole('tab', { name: 'Songs' }))
     expect(screen.getByRole('tab', { name: 'Songs' })).toHaveAttribute('aria-selected', 'true')
     expect(screen.getByRole('tabpanel')).toHaveAccessibleName('Songs')
     await user.keyboard('{ArrowRight}')
@@ -53,8 +55,11 @@ describe('Music page', () => {
     expect(screen.getByRole('tabpanel')).toHaveAccessibleName('Albums')
   })
 
-  it('opens a specific list from ?tab=', () => {
+  it('opens a specific list from ?tab=', async () => {
     renderAt('/music?tab=albums')
-    expect(screen.getByRole('tab', { name: 'Albums' })).toHaveAttribute('aria-selected', 'true')
+    expect(await screen.findByRole('tab', { name: 'Albums' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
   })
 })

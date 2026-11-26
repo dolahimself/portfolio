@@ -6,3 +6,15 @@ import { afterEach, vi } from 'vitest'
 vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
 
 afterEach(() => cleanup())
+
+// jsdom can't render Lottie's SVG; stub the player with a no-op animation.
+vi.mock('lottie-web/build/player/lottie_light', () => ({
+  default: {
+    loadAnimation: () => ({
+      totalFrames: 60,
+      goToAndPlay: () => {},
+      goToAndStop: () => {},
+      destroy: () => {},
+    }),
+  },
+}))

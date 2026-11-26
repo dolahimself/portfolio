@@ -63,9 +63,12 @@ public/brand/            Logo SVGs: wordmark + monogram in blue / ink / white / 
 
 - Brand blue `#006cff` (`--color-accent`), light blue `#4d9aff` for dark backgrounds, tint `#e6f0ff`.
 - Logo master lives in Figma ("Dola — Logo"). `src/components/Logo.tsx` uses the same geometry and follows `currentColor`.
+- Lottie animations are generated from the same geometry by `scripts/build-lottie.mjs` (`bun run lottie`):
+  - `dola-wordmark.json` / `dola-wordmark-white.json`: header draw-on, 1s, plays on every page load.
+  - `dola-loader.json`: favicon-style loader, 1.6s loop. Use `<Loader />` anywhere something loads.
+  - Copies live in `public/brand/` for use outside the site (LottieFiles, apps, slides).
 
 ## Deploying
 
 Vercel (`vercel.json`) and Netlify (`public/_redirects`) are configured for client-side routing.
 Build command `bun run build`, output directory `dist`.
-# portfolio

@@ -1,11 +1,11 @@
-import { Link } from 'react-router'
-import { site } from '../content/site'
+import { Link } from "react-router";
+import { site } from "../content/site";
 
 export function Hero() {
   const initials = site.name
-    .split(' ')
+    .split(" ")
     .map((part) => part[0])
-    .join('')
+    .join("");
 
   return (
     <section
@@ -25,14 +25,17 @@ export function Hero() {
         <p className="mt-8 max-w-xl font-serif text-[17px] leading-[1.75] text-ink italic">
           {site.statement}
         </p>
-        <ul
-          className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 font-display text-sm font-semibold text-muted"
-          aria-label="Experience"
-        >
-          {site.experience.map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
+        {site.experience.length > 0 && (
+          <ul
+            className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 font-display text-sm font-semibold text-muted"
+            aria-label="Experience"
+          >
+            {site.experience.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        )}
+
         <Link
           to="/canvas"
           className="mt-10 inline-block font-display text-xs tracking-wide text-ink underline decoration-accent underline-offset-4 hover:text-accent"
@@ -57,5 +60,5 @@ export function Hero() {
         )}
       </div>
     </section>
-  )
+  );
 }

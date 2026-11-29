@@ -17,13 +17,12 @@ export const site = {
   // Drop the PDFs into /public with these names.
   resumeUrl: '/resume.pdf',
   cvUrl: '/cv.pdf',
-  // TODO: replace the Behance, X and Instagram handles
   email: 'ddpopoola97@gmail.com',
   github: 'https://github.com/dolahimself',
   socials: {
-    behance: 'https://www.behance.net/your-handle',
-    x: 'https://x.com/your-handle',
-    linkedin: 'https://www.linkedin.com/in/dola-popoola',
-    instagram: 'https://www.instagram.com/your-handle',
+    behance: 'https://www.behance.net/x1xcurate',
+    x: 'https://x.com/x1xcurate',
+    linkedin: 'https://www.linkedin.com/in/dola-design/',
+    instagram: 'https://www.instagram.com/97calogero/',
   },
 }

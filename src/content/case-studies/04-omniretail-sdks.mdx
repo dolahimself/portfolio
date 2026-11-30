@@ -1,0 +1,78 @@
+---
+title: 'One foundation for every OmniRetail app: shared SDKs and the release pipeline'
+slug: omniretail-sdks
+company: OmniRetail
+summary: OmniRetail runs separate apps for payments, distributors and retailers. I maintain the private SDKs they share and the CI/CD that publishes those SDKs to npm and ships every app to the stores.
+outcome: 4 major releases with zero post-release P1 incidents, and 2 engineers mentored to mid-level within 12 months.
+role: Lead Software Engineer, Mobile
+kind: SDKs & CI/CD
+timeline: 2022 – Present
+platforms: [iOS, Android, private npm]
+status: In use
+methods: [SDK design, React Native, TypeScript, CI/CD, npm publishing, Mentoring]
+tracks: [mobile, engineering]
+order: 4
+nda: true
+tint: '#e7f0ff'
+owned:
+  - { value: 'Private SDKs', label: 'Shared across OmniPay, DOS and ROS' }
+  - { value: 'CI/CD', label: 'SDKs to npm, apps to the App Store and Play Store' }
+  - { value: '2 engineers', label: 'Mentored from junior to mid-level in 12 months' }
+results:
+  - { value: '4', label: 'Major releases' }
+  - { value: '0', label: 'Post-release P1 incidents' }
+screens:
+  - {
+      src: '/screens/omnipay/1.webp',
+      remote: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/07/94/e4/0794e493-fd8c-341e-ec0f-deb9ce756da5/e5afa925-2452-4987-8c0c-d09d0e341b49_MicrosoftTeams-image__U0028113_U0029_3.37.jpg/600x0w.webp',
+      alt: 'OmniPay home screen',
+      caption: 'OmniPay, the payments app.',
+    }
+  - {
+      src: '/screens/omnibiz-retail/5.webp',
+      remote: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/37/79/92/3779921e-fc20-7daf-6ca0-d010d07d6b70/Remove_Alpha_Channel.png/600x0w.webp',
+      alt: 'Omnibiz Retail wallet screen with balance and payment options',
+      caption: 'Omnibiz Retail (ROS), for retail outlets.',
+    }
+  - {
+      src: '/screens/omnihub/3.webp',
+      remote: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5c/83/c8/5c83c893-91da-554a-c3f1-84cb160fa0a6/1230559@3x.png/600x0w.webp',
+      alt: 'OmniHub payment method screen with wallet, pay later and ledger options',
+      caption: 'OmniHub (DOS), for distributors.',
+    }
+workstreams:
+  - {
+      label: 'Foundation',
+      title: 'Private SDKs',
+      body: 'In-house SDKs that OmniPay, DOS and ROS all depend on, so a fix or a feature lands once and reaches every app.',
+    }
+  - {
+      label: 'Delivery',
+      title: 'Release pipeline',
+      body: 'CI/CD that publishes the SDKs to a private npm registry and ships the apps to the App Store and Play Store.',
+      metric: '0 post-release P1s',
+    }
+  - {
+      label: 'People',
+      title: 'Growing the team',
+      body: 'I mentored two junior engineers to mid-level within 12 months.',
+      metric: '2 promoted',
+    }
+---
+
+## The context
+
+OmniRetail has more than one app in the stores: OmniPay for payments, DOS for distributors and ROS
+for retail outlets. Built separately, each would solve the same problems in its own way and drift
+apart.
+
+## What I did
+
+I maintain the private SDKs those apps share and the pipelines around them: publishing each SDK
+version to npm, and building and shipping the apps to the App Store and Play Store. I also mentored
+two junior engineers on the team.
+
+## What happened
+
+Across four major releases there were no post-release P1 incidents, and both engineers I mentored
+reached mid-level within 12 months.

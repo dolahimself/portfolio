@@ -11,6 +11,36 @@ export const trackLabels: Record<Track, string> = {
   mobile: 'Mobile',
 }
 
+/** A headline number with a short label, shown as a stat card. */
+export interface Stat {
+  value: string
+  label: string
+}
+
+/**
+ * One app screen. `src` is the self-hosted copy in /public (run `bun run screens` to download it);
+ * `remote` is the original image, used as a fallback until the local file exists.
+ */
+export interface Screen {
+  src: string
+  remote?: string
+  alt: string
+  caption?: string
+}
+
+/** A collapsible chunk of the work, e.g. "Foundation" or "Performance". */
+export interface Workstream {
+  label: string
+  title: string
+  body: string
+  metric?: string
+}
+
+export interface ExternalLink {
+  label: string
+  href: string
+}
+
 export interface CaseStudyMeta {
   title: string
   slug: string
@@ -34,6 +64,23 @@ export interface CaseStudyMeta {
   nda?: boolean
   /** Drafts show in dev only. */
   draft?: boolean
+
+  // Project-page extras (all optional). Layout follows layorsalami.com project pages.
+  /** What kind of work this is, e.g. "Core app" or "SDK". Shown in the meta line. */
+  kind?: string
+  platforms?: string[]
+  /** e.g. "Live", "Retired". */
+  status?: string
+  /** Background tint behind the screens on the cover and hero. */
+  tint?: string
+  /** "What I owned": scope cards. */
+  owned?: Stat[]
+  /** "Results": metric cards. Only numbers you can stand behind. */
+  results?: Stat[]
+  screens?: Screen[]
+  workstreams?: Workstream[]
+  /** Store listings or live links. */
+  links?: ExternalLink[]
 }
 
 export interface CaseStudy extends CaseStudyMeta {
@@ -60,4 +107,16 @@ export function getNextCaseStudy(slug: string): CaseStudy | undefined {
   const index = caseStudies.findIndex((study) => study.slug === slug)
   if (index === -1 || caseStudies.length < 2) return undefined
   return caseStudies[(index + 1) % caseStudies.length]
+}
+
+/** "Lead Mobile Engineer, Core app · 2022 – Present · iOS, Android · Live" */
+export function metaLine(study: CaseStudyMeta): string {
+  return [
+    study.kind ? `${study.role}, ${study.kind}` : study.role,
+    study.timeline,
+    study.platforms?.join(', '),
+    study.status,
+  ]
+    .filter(Boolean)
+    .join(' · ')
 }

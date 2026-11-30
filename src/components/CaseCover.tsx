@@ -1,9 +1,13 @@
 import type { CaseStudyMeta } from '../lib/case-studies'
+import { ScreenFan } from './ScreenFan'
 
 // Muted tones for placeholder covers until real thumbnails are added.
 const tones = ['#1f2a2e', '#3b3a36', '#006cff', '#2e3a4f', '#4a3b4f', '#2f4a3f']
 
-/** Project thumbnail, or a quiet placeholder tile when no `cover` is set yet. */
+/**
+ * Project thumbnail: the `cover` image, else three app screens on the project tint,
+ * else a quiet placeholder tile.
+ */
 export function CaseCover({ study, index = 0 }: { study: CaseStudyMeta; index?: number }) {
   if (study.cover) {
     return (
@@ -15,6 +19,9 @@ export function CaseCover({ study, index = 0 }: { study: CaseStudyMeta; index?: 
         className="size-full object-cover"
       />
     )
+  }
+  if (study.screens?.length) {
+    return <ScreenFan screens={study.screens} tint={study.tint} />
   }
   return (
     <div

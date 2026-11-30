@@ -9,6 +9,8 @@ export interface Experience {
   url?: string
   /** Inner padding in px, to balance icon-style logos against wordmarks (default 10). */
   inset?: number
+  /** Project page for this job, e.g. /work/omnipay. Adds a "See the work" link under the tile. */
+  work?: string
 }
 
 /** Where I've worked (from my résumé), most recent first. Shown as logo tiles on the About page. */
@@ -19,6 +21,7 @@ export const experience: Experience[] = [
     period: '2022 – Present',
     logo: '/logos/omniretail.webp',
     url: 'https://omniretail.africa',
+    work: '/work/omnipay',
   },
   {
     company: 'HumDov',
@@ -27,6 +30,7 @@ export const experience: Experience[] = [
     logo: '/logos/humdov.svg',
     inset: 18,
     url: 'https://humdov.com',
+    work: '/work/humdov',
   },
   {
     company: 'Sterling Bank',
@@ -35,6 +39,7 @@ export const experience: Experience[] = [
     logo: '/logos/sterling.webp',
     inset: 14,
     url: 'https://sterling.ng',
+    work: '/work/switch-by-sterling',
   },
   {
     company: 'New Visions LLC',
@@ -42,6 +47,7 @@ export const experience: Experience[] = [
     period: '2020 – 2021',
     // TODO: add the New Visions logo to public/logos and set `logo`
     monogram: 'NV',
+    work: '/work/new-visions-components',
   },
   {
     company: 'Pakam',
@@ -49,6 +55,7 @@ export const experience: Experience[] = [
     period: '2020',
     logo: '/logos/pakam.webp',
     url: 'https://pakam.ng',
+    work: '/work/pakam',
   },
   {
     company: 'Sidmach Technologies',

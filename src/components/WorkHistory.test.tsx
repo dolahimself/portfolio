@@ -1,20 +1,31 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { experience } from '../content/experience'
 import { WorkHistory } from './WorkHistory'
 
 describe('WorkHistory', () => {
-  it('shows every company from the résumé with its role', () => {
-    render(<WorkHistory />)
-    const section = screen.getByRole('region', { name: /where i’ve worked/i })
-    const items = within(section).getAllByRole('listitem')
-    expect(items).toHaveLength(experience.length)
+  it('shows every company with its role and period', () => {
+    render(
+      <MemoryRouter>
+        <WorkHistory />
+      </MemoryRouter>,
+    )
     for (const job of experience) {
-      expect(within(section).getByText(job.company)).toBeInTheDocument()
+      expect(screen.getByText(job.company)).toBeInTheDocument()
+      expect(screen.getAllByText(job.role).length).toBeGreaterThan(0)
     }
-    expect(within(section).getByRole('link', { name: /OmniRetail/ })).toHaveAttribute(
+  })
+
+  it('links companies to their project pages', () => {
+    render(
+      <MemoryRouter>
+        <WorkHistory />
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('link', { name: 'See my work at OmniRetail' })).toHaveAttribute(
       'href',
-      'https://omniretail.africa',
+      '/work/omnipay',
     )
   })
 })

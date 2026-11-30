@@ -1,0 +1,93 @@
+---
+title: 'OmniPay: a B2B fintech app, built from scratch'
+slug: omnipay
+company: OmniRetail
+summary: Retailers and distributors needed one place to collect and manage money. I architected OmniPay from an empty repo into OmniRetail's flagship B2B fintech app, and I still run it.
+outcome: 120K+ active users, a 4.8★ rating, and a 50% improvement in responsiveness.
+role: Lead Software Engineer, Mobile
+kind: Core app
+timeline: 2022 – Present
+platforms: [iOS, Android]
+status: Live
+methods: [React Native, TypeScript, GraphQL, Kotlin & Swift native modules, Redux, Recoil, Zustand]
+tracks: [mobile, engineering]
+order: 2
+nda: true
+tint: '#ece8fb'
+links:
+  - { label: 'App Store', href: 'https://apps.apple.com/us/app/omnipay-by-omni/id6444592655' }
+owned:
+  - { value: 'From scratch', label: 'Architecture, build and ongoing maintenance' }
+  - { value: 'PCI-compliant', label: 'Multi-tenant architecture for payments' }
+  - { value: 'Kotlin + Swift', label: 'Native modules where JavaScript was not enough' }
+  - { value: 'iOS + Android', label: 'One React Native codebase, both stores' }
+results:
+  - { value: '120K+', label: 'Active users' }
+  - { value: '4.8★', label: 'Store rating' }
+  - { value: '50%', label: 'Improvement in in-app responsiveness' }
+screens:
+  - {
+      src: '/screens/omnipay/1.webp',
+      remote: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/07/94/e4/0794e493-fd8c-341e-ec0f-deb9ce756da5/e5afa925-2452-4987-8c0c-d09d0e341b49_MicrosoftTeams-image__U0028113_U0029_3.37.jpg/600x0w.webp',
+      alt: 'OmniPay home screen with wallet balance, quick actions and recent transactions',
+      caption: 'Home: wallet balance, quick actions and every transaction in one ledger.',
+    }
+  - {
+      src: '/screens/omnipay/2.webp',
+      remote: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/9e/ea/a6/9eeaa670-8808-520f-ecf9-984bdd1c2776/a61d4228-4b01-4eb9-8679-4f8491fc5d0e_iphone65.jpg/600x0w.webp',
+      alt: 'Add money screen listing several partner banks and a virtual account number',
+      caption: 'Add money: collect through multiple bank virtual accounts.',
+    }
+  - {
+      src: '/screens/omnipay/3.webp',
+      remote: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/9d/ff/fa/9dfffab1-3c51-6774-678d-346c595c0bad/b75b77c9-2c08-4524-8485-e20c1340ab39_MicrosoftTeams-image__U0028108_U0029_3_1.jpg/600x0w.webp',
+      alt: 'QR code screen for sharing account details',
+      caption: 'QR code: share account details without typing them out.',
+    }
+  - {
+      src: '/screens/omnipay/4.webp',
+      remote: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/ab/4a/91/ab4a91cb-0b4f-a6ec-4d2b-4e173578ca82/19635a12-7241-4fcf-834a-8fb429f13353_MicrosoftTeams-image__U0028106_U0029_3.37.jpg/600x0w.webp',
+      alt: 'Airtime and data purchase screen with network providers and amounts',
+      caption: 'Airtime and data, with cashback on recharges.',
+    }
+workstreams:
+  - {
+      label: 'Foundation',
+      title: 'Architecture for money',
+      body: 'React Native and TypeScript on a GraphQL API, designed from day one to be PCI-compliant and multi-tenant. Where the JavaScript layer could not do the job, I wrote native modules in Kotlin and Swift. State lives in Redux, Recoil and Zustand.',
+    }
+  - {
+      label: 'Performance',
+      title: 'Making it feel instant',
+      body: 'I traced JavaScript-thread bottlenecks, reworked the image pipeline, pruned re-render trees and moved navigation to lazy loading.',
+      metric: '50% more responsive',
+    }
+  - {
+      label: 'Product',
+      title: 'Collections, payments and bills',
+      body: 'Multiple bank virtual accounts for charge-free collections, a single ledger for every collection, QR sharing, and airtime and data purchases with cashback.',
+    }
+  - {
+      label: 'Delivery',
+      title: 'Shipping to both stores',
+      body: 'OmniPay ships through the same CI/CD that publishes our shared SDKs, to the App Store and Play Store.',
+    }
+---
+
+## The context
+
+OmniRetail connects the businesses that move everyday goods in Nigeria and Ghana, from distributors to the
+retail outlets they supply. Those businesses needed one place to collect payments from their
+customers and see every collection in one ledger. That became OmniPay.
+
+## What I did
+
+I started OmniPay from an empty repository and architected it end to end: a React Native and
+TypeScript app on GraphQL, PCI-compliant and multi-tenant. I still maintain it today. When the app
+started to feel slow, I went after the causes rather than the symptoms: JavaScript-thread
+bottlenecks, heavy images, needless re-renders and navigation that loaded too much up front.
+
+## What happened
+
+OmniPay became OmniRetail's flagship app. It now serves more than 120,000 active users, holds a
+4.8★ rating, and is 50% more responsive than before the performance work.

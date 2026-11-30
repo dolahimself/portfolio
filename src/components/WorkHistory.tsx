@@ -1,8 +1,10 @@
+import { Link } from 'react-router'
 import { experience } from '../content/experience'
 
 /**
  * Full-width dark band of company logo tiles, like the client grid on ryanbreaultux.com/about.
- * Each tile has the company name and role underneath so non-designers can read it at a glance.
+ * Each tile has the company name and role underneath so non-designers can read it at a glance,
+ * plus a link to the project page when there is one.
  */
 export function WorkHistory() {
   return (
@@ -45,6 +47,15 @@ export function WorkHistory() {
                 <p className="mt-4 text-sm font-semibold">{job.company}</p>
                 <p className="mt-1 text-xs leading-snug text-white/60">{job.role}</p>
                 <p className="mt-1 font-mono text-xs text-white/60">{job.period}</p>
+                {job.work && (
+                  <Link
+                    to={job.work}
+                    className="mt-3 text-xs text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+                    aria-label={`See my work at ${job.company}`}
+                  >
+                    See the work →
+                  </Link>
+                )}
               </li>
             )
           })}

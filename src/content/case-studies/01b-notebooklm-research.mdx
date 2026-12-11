@@ -1,0 +1,901 @@
+---
+title: 'NotebookLM: three research methods, one clear priority'
+slug: notebooklm-research
+company: Google NotebookLM · independent study
+summary: I evaluated NotebookLM’s study tools three ways, with students, with UX experts and with AI evaluators. All three pointed to the same fix. People can wait for an AI video, but not without knowing what is happening.
+outcome: Three reports and a ranked list of nine fixes. The top one, progress feedback with a time estimate and a cancel button, was confirmed by every method. Overall usability scored 80/100 (SUS), above the industry average of 68.
+role: UX Researcher
+team: Solo study. 5 student participants, 3 UX expert evaluators and 2 AI evaluators
+timeline: Jan – Mar 2026
+methodsLabel: Research methods
+methodGroups:
+  - { label: 'Plan', icon: search, methods: [Research plan, Task design, Shared test scenario] }
+  - {
+      label: 'Test with users',
+      icon: users,
+      methods: [Think-aloud usability testing, Post-task interviews, SUS and SEQ],
+    }
+  - {
+      label: 'Review with experts',
+      icon: layers,
+      methods: [PURE friction ratings, Nielsen’s 10 heuristics],
+    }
+  - {
+      label: 'Evaluate with AI',
+      icon: check,
+      methods:
+        [Simulated think-aloud, AI heuristic review, Inter-model reliability, Human validation],
+    }
+methods:
+  [
+    Research plan,
+    Think-aloud usability testing,
+    Post-task interviews,
+    System Usability Scale,
+    Single Ease Question,
+    Time on task,
+    PURE expert evaluation,
+    Heuristic evaluation,
+    AI evaluation,
+    Krippendorff’s alpha,
+    Triangulation,
+  ]
+tracks: [research, ai]
+order: 0.7
+kind: Usability research
+platforms: [Web]
+status: Completed
+cover: /cases/notebooklm/cover.webp
+tint: '#e9eef9'
+links:
+  - { label: 'Try NotebookLM', href: 'https://notebooklm.google.com' }
+teamNote: 'I planned, ran and analyzed this research on my own, as part of my MSc UX Design at Wilfrid Laurier University.'
+owned:
+  - {
+      value: 'Research plan',
+      label: 'Questions, tasks and one shared scenario for all three studies',
+    }
+  - {
+      value: 'Usability testing',
+      label: 'Five moderated think-aloud sessions with timing, SUS and SEQ',
+    }
+  - { value: 'Expert review', label: 'Ran a PURE study with three UX experts, in person' }
+  - {
+      value: 'AI evaluation',
+      label: 'Prompted two AI evaluators, measured their agreement and checked every finding',
+    }
+resultsLabel: Research at a glance
+results:
+  - { value: '5', label: 'Student participants' }
+  - { value: '3', label: 'UX expert evaluators' }
+  - { value: '2', label: 'AI evaluators (Claude and Gemini)' }
+  - { value: '80/100', label: 'System Usability Scale score' }
+---
+
+import {
+  Assumptions,
+  Board,
+  Callout,
+  Constraints,
+  Contents,
+  DataTable,
+  EvidenceMatrix,
+  Figure,
+  FigureRow,
+  Hmw,
+  Insights,
+  KeyInsight,
+  Lessons,
+  MethodMix,
+  NextSteps,
+  Numbers,
+  PullQuote,
+  QuoteWall,
+  ResearchTimeline,
+  Section,
+  TaskResults,
+  Tensions,
+  Tldr,
+  Brief,
+} from '../../components/case/CaseBlocks'
+
+<Tldr
+  items={[
+    {
+      label: 'The question',
+      text: 'How well do NotebookLM’s study tools work for a student preparing for an exam: adding a source, making a video overview and taking a quiz?',
+    },
+    {
+      label: 'What I found',
+      text: 'The tools are well liked (SUS 80/100), but the video overview left people waiting up to 19 minutes with no idea what was happening.',
+    },
+    {
+      label: 'How I know',
+      text: 'Students, UX experts and two AI evaluators tested the same three tasks. Every method flagged the same top problem.',
+    },
+    {
+      label: 'What I recommended',
+      text: 'Nine fixes ranked by evidence, led by a time estimate, a progress bar and a cancel button for long AI jobs.',
+    },
+  ]}
+/>
+
+<Contents
+  items={[
+    { id: 'context', label: 'Context' },
+    { id: 'problem', label: 'The real problem' },
+    { id: 'research', label: 'Three methods' },
+    { id: 'timeline', label: 'Research timeline' },
+    { id: 'insights', label: 'What I learned' },
+    { id: 'fixes', label: 'Recommended fixes' },
+    { id: 'methods', label: 'Comparing the methods' },
+    { id: 'handover', label: 'What I delivered' },
+    { id: 'reflection', label: 'Reflection' },
+  ]}
+/>
+
+<Section
+  id="context"
+  number="01"
+  label="Context"
+  title="Imagine studying for an exam with an AI study partner"
+/>
+
+NotebookLM is Google’s AI research tool. You give it your own sources, like a reading or a PDF,
+and it only works from those sources. Its **Studio** panel turns them into study aids: audio and
+video overviews, mind maps, flashcards and quizzes.
+
+For a student, that is a big promise: upload a reading tonight, watch a short video about it, then
+quiz yourself before the exam. I wanted to know how well that promise holds up in practice.
+
+<Figure
+  src="/cases/notebooklm/screen-welcome.webp"
+  alt="The NotebookLM home screen with a Create new notebook button and featured notebooks."
+  caption="Where every participant started: the NotebookLM home screen."
+  width={960}
+  height={484}
+/>
+
+<Brief>
+  Evaluate the usability of NotebookLM’s core Studio tools for students, find what gets in their
+  way, and recommend fixes the product team could act on.
+</Brief>
+
+<Constraints
+  title="How I kept the study fair"
+  items={[
+    {
+      icon: 'role',
+      title: 'Same tasks, every time',
+      text: 'Upload a source, create a video overview, create a quiz. All three studies used the same three tasks.',
+    },
+    {
+      icon: 'platform',
+      title: 'Same material',
+      text: 'Everyone used the same five-page academic essay from Aeon, so results could be compared.',
+    },
+    {
+      icon: 'users',
+      title: 'Same person in mind',
+      text: 'A university student aged 20–29, new to NotebookLM, studying for an exam.',
+    },
+    {
+      icon: 'shield',
+      title: 'People stay anonymous',
+      text: 'Participants are P1–P5 and experts are E1–E3. Consent was given on paper before every session.',
+    },
+  ]}
+/>
+
+<Section
+  id="problem"
+  number="02"
+  label="The real problem"
+  title="It looked like a speed problem. It was a trust problem."
+/>
+
+In the first study, the video overview stood out right away. After clicking generate, people saw a
+spinner and one line of text: “This may take a while.” Then they waited, on average **793
+seconds**, about 13 minutes.
+
+<Figure
+  src="/cases/notebooklm/screen-generating.webp"
+  alt="A NotebookLM notebook with the Studio panel showing a video overview being generated, with only a small spinner as feedback."
+  caption="The generating state in the Studio panel: a small spinner and nothing else to go on."
+  width={960}
+  height={484}
+/>
+
+Students described it as slow. But listening closely, the frustration was about not knowing: is it
+still working, did I click the right thing, should I wait or leave?
+
+<PullQuote
+  quote="This may take a while is not exactly the most helpful statement."
+  who="Graduate educator, usability study"
+/>
+
+So I reframed the problem. Even if the video can’t be made faster, the wait can be made clear. I
+carried three questions through the rest of the research:
+
+<Hmw
+  items={[
+    'help students plan around a long AI task, instead of guessing whether it is still working?',
+    'help people who are used to ChatGPT understand how NotebookLM expects them to add sources?',
+    'make the quiz, the tool students liked most, just as clear at the end as it is at the start?',
+  ]}
+/>
+
+<Section
+  id="research"
+  number="03"
+  label="Three methods"
+  title="One product, seen through three different lenses"
+/>
+
+Every research method has blind spots. Users show you real behaviour and feelings but can’t always
+name what is wrong. Experts can name the principle but may miss what confuses a beginner. AI
+evaluators are fast and detailed but have never felt a deadline. So I ran all three on the same
+tasks and compared what each one saw.
+
+<MethodMix
+  groups={[
+    {
+      kind: 'Users',
+      question: 'What happens when real students try it?',
+      methods: [
+        { name: 'Moderated think-aloud sessions', count: '5 students' },
+        { name: 'Post-task interviews', count: '5' },
+        { name: 'Time on task, errors, completion', count: '3 tasks' },
+        { name: 'SEQ after each task, SUS at the end', count: '20 ratings' },
+      ],
+    },
+    {
+      kind: 'Experts',
+      question: 'Which design principles break, and how badly?',
+      methods: [
+        { name: 'PURE friction ratings (1–3)', count: '3 experts' },
+        { name: 'Nielsen’s 10 usability heuristics', count: '9 subtasks' },
+        { name: 'Debrief with each evaluator', count: '3' },
+      ],
+    },
+    {
+      kind: 'AI',
+      question: 'Can AI find the same problems, faster?',
+      methods: [
+        { name: 'Simulated think-aloud as the student persona', count: '2 models' },
+        { name: 'Step-by-step heuristic ratings', count: '43 steps' },
+        { name: 'Agreement between the two models', count: 'α = 0.43' },
+        { name: 'Every finding checked against screenshots', count: '13 decisions' },
+      ],
+    },
+  ]}
+  why="Triangulating mattered most for the top problem. Students felt the video wait, experts named the broken principles (visibility of system status, user control), and both AI models flagged it again. Three methods, one answer."
+/>
+
+<h3 id="timeline">The research, step by step</h3>
+
+Here is every study in order: when it happened, how I ran it, what I got from it, and how it shaped
+the next step.
+
+<ResearchTimeline
+  note="Dates follow my UX604 Research Methods II course, from the research plan in January to the AI evaluation report in March. Reports are shown as I submitted them; one personal detail about a participant has been removed."
+  phases={[
+    {
+      label: 'Plan',
+      dates: 'January',
+      milestone: 'Research plan submitted Jan 16',
+      stages: [
+        {
+          method: 'Research plan and task design',
+          kind: 'Desk research',
+          how: 'I wrote three research questions, one for each Studio task, chose a realistic scenario (a student studying a five-page essay for an exam), and set inclusion criteria: students or professionals with little or no NotebookLM experience.',
+          stats: [
+            { value: '3', label: 'research questions' },
+            { value: '3', label: 'tasks, used in every study' },
+          ],
+          got: [
+            'Q1: How efficient and error-free is uploading a source?',
+            'Q2: Does the video overview help people understand and remember the content?',
+            'Q3: Does the quiz fairly test what people learned?',
+          ],
+          next: 'Moderated sessions with five students.',
+        },
+      ],
+    },
+    {
+      label: 'Test with users',
+      dates: 'Feb 2 – Feb 13',
+      milestone: 'Sessions Feb 2–4 · report Feb 13',
+      stages: [
+        {
+          method: 'Moderated think-aloud usability testing',
+          kind: 'Mixed',
+          how: 'Five in-person sessions of 20–35 minutes. Participants spoke their thoughts aloud while completing the three tasks. I timed each task, counted errors, asked the Single Ease Question after each task and the System Usability Scale at the end, then interviewed them briefly.',
+          artifact: {
+            src: '/cases/notebooklm/timeline/usability-report.webp',
+            pdf: '/cases/notebooklm/docs/usability-report.pdf',
+            alt: 'Usability study report: executive summary and a table of overall results.',
+            caption: 'The usability study report.',
+          },
+          stats: [
+            { value: '80/100', label: 'SUS score' },
+            { value: '73%', label: 'tasks completed' },
+            { value: '793 s', label: 'average video wait' },
+          ],
+          got: [
+            'Video overview: 60% completion, 40% errors and the lowest ease score (4/7).',
+            'Upload: people familiar with ChatGPT tried to paste the essay as a prompt first.',
+            'Quiz: 100% completion, no errors, and the highest ease score (6.4/7).',
+          ],
+          next: 'Ask experts whether the video problem is speed alone, or design.',
+        },
+      ],
+    },
+    {
+      label: 'Review with experts',
+      dates: 'March',
+      milestone: 'PURE report Mar 11',
+      stages: [
+        {
+          method: 'PURE expert evaluation',
+          kind: 'Expert review',
+          how: 'Three UX evaluators each completed the same tasks on the same MacBook and browser. They rated every subtask from 1 (easy) to 3 (likely to fail) on a paper rating sheet, named the Nielsen heuristic behind each issue, and then debriefed with me.',
+          artifact: {
+            src: '/cases/notebooklm/timeline/pure-report.webp',
+            pdf: '/cases/notebooklm/docs/pure-report.pdf',
+            alt: 'PURE study report: executive summary with each evaluator’s friction rating for every subtask.',
+            caption: 'The PURE report. Evaluators’ faces are blurred in session screenshots.',
+          },
+          stats: [
+            { value: '7/9', label: 'friction score for video generation' },
+            { value: '2 of 3', label: 'experts rated it “likely to fail”' },
+          ],
+          got: [
+            'The wait is a design problem too: no estimate, no progress and no way to cancel (heuristics #1 and #3).',
+            'The quiz “Next” button hid below the fold on a large desktop screen.',
+            'The quiz results felt flat: “I didn’t feel anything.”',
+          ],
+          next: 'Test whether AI evaluators find the same problems, and anything new.',
+        },
+      ],
+    },
+    {
+      label: 'Evaluate with AI',
+      dates: 'Mar 21 – Mar 27',
+      milestone: 'AI evaluation report Mar 27',
+      stages: [
+        {
+          method: 'AI evaluation with two models',
+          kind: 'AI',
+          how: 'I briefed Claude Sonnet 4.6 and Gemini 1.5 Pro with the same persona, tasks and 17 screenshots. Each model acted as the student (thinking aloud) and as an expert (rating each step 1–3 and naming heuristics). I compared their ratings, then accepted or rejected every finding against the screenshots.',
+          artifact: {
+            src: '/cases/notebooklm/timeline/ai-evaluation-report.webp',
+            pdf: '/cases/notebooklm/docs/ai-evaluation-report.pdf',
+            alt: 'AI evaluation report: executive summary with friction scores from Claude and Gemini for each task.',
+            caption: 'The AI evaluation report, with both models’ ratings.',
+          },
+          stats: [
+            { value: '0.43', label: 'agreement between models (α)' },
+            { value: '11 of 13', label: 'AI findings accepted after checking' },
+          ],
+          got: [
+            'Both models flagged the wait, the upload options and the quiz layout again.',
+            'New issues: the upload pop-up is titled for creating videos, and quiz length is hidden until the end.',
+            'The models disagreed a lot on severity, which showed exactly which screens are ambiguous.',
+          ],
+          next: 'One ranked list of fixes, backed by how many methods found each issue.',
+        },
+      ],
+    },
+  ]}
+/>
+
+### The details behind the timeline
+
+### How each task performed
+
+The numbers told a clear story. Two tasks worked well. One did not.
+
+<TaskResults
+  title="Average ease of each task, from students (1 = very difficult, 7 = very easy)"
+  items={[
+    {
+      task: 'Task 1 · Upload a source',
+      score: 5.8,
+      note: '80% completed, no errors, about 2 minutes. Two people first tried to paste the essay as a prompt.',
+    },
+    {
+      task: 'Task 2 · Create a video overview',
+      score: 4.0,
+      note: '60% completed, 40% errors, about 13 minutes on average. Two people gave up.',
+    },
+    {
+      task: 'Task 3 · Create a quiz',
+      score: 6.4,
+      note: '100% completed, no errors, under 4 minutes. Everyone liked it.',
+    },
+  ]}
+/>
+
+<Numbers
+  items={[
+    { value: '80/100', label: 'System Usability Scale, above the industry average of 68' },
+    { value: '73%', label: 'Of all tasks completed (11 of 15)' },
+    { value: '20%', label: 'Of tasks had an error (3 of 15)' },
+    { value: '5.4/7', label: 'Average ease across all tasks' },
+  ]}
+/>
+
+With only five people, these scores are a signal, not proof. I used them alongside what people said,
+not instead of it.
+
+### What people told me
+
+The same frustrations came up from very different people. I’ve kept attributions to roles to
+protect the people who gave me their time.
+
+<QuoteWall
+  quotes={[
+    {
+      quote:
+        'Just waiting on the video, I guess… The video took like, I don’t know, 10 minutes to do.',
+      who: 'Undergraduate student',
+    },
+    {
+      quote: 'It shouldn’t even take more than seconds… in this present era of the AI.',
+      who: 'Undergraduate student',
+    },
+    {
+      quote:
+        'I don’t mind the waits… if I know it’s coming. Like if I could just leave this overnight.',
+      who: 'Graduate educator',
+    },
+    {
+      quote:
+        'I thought if I copy paste the entire essay and hit enter, it would give me an overview.',
+      who: 'Undergraduate student, ChatGPT user',
+    },
+    {
+      quote: 'It’s not going to Google the answer. It’s only going to use the paper.',
+      who: 'Undergraduate student',
+    },
+    {
+      quote: 'I didn’t expect it to be this good… I was overly satisfied with it.',
+      who: 'Undergraduate student',
+    },
+    {
+      quote:
+        'There’s no undo, there’s no cancellation. So user control and freedom is really poor.',
+      who: 'UX expert evaluator',
+    },
+    {
+      quote: 'When I click, I want to submit. You have to scroll. So this is not intuitive at all.',
+      who: 'UX expert evaluator',
+    },
+  ]}
+/>
+
+### What the experts added
+
+Experts rated each subtask from 1 to 3. Upload was easy for all of them. Video generation was the
+most divided step in the whole study.
+
+<DataTable
+  caption="PURE friction ratings (1 = easy, 2 = some effort, 3 = likely to fail)"
+  head={['Subtask', 'E1', 'E2', 'E3', 'Main heuristic concern']}
+  rows={[
+    ['Upload the essay', '1', '1', '1', 'Unusual grouping of upload options (#2, #4, #6)'],
+    ['Generate the video', '3', '1', '3', 'No progress, no cancel (#1, #3, #5)'],
+    ['Watch the video', '1', '1', '2', 'Unclear way back from Studio (#3)'],
+    ['Generate the quiz', '2', '1', '1', 'Edit icon hidden inside a button (#4, #6)'],
+    ['Complete the quiz', '2', '1', '2', '“Next” hidden below the fold (#7, #3)'],
+    ['Review the results', '1', '1', '1', 'Results screen visually flat (#8)'],
+  ]}
+/>
+
+<KeyInsight label="Why one expert rated the video a 1">
+  E2 found the wait just as frustrating (“Why is it taking so long?”) but rated it easy, because it
+  wasn’t mentally hard, only slow. That spread taught me to define the rating scale more carefully
+  next time, and it is also a finding: the wait is not confusing, it is powerless.
+</KeyInsight>
+
+### What the AI evaluators added
+
+The two AI models found the same top problems, and a few new ones. They also disagreed with each
+other far more than I expected.
+
+<DataTable
+  caption="Average friction per step, by AI evaluator (1 = easy, 3 = likely to fail)"
+  head={['Task', 'Claude', 'Gemini']}
+  rows={[
+    ['Upload a source', '1.86', '1.20'],
+    ['Create a video overview', '1.70', '1.40'],
+    ['Create a quiz', '1.90', '1.17'],
+  ]}
+  foot={['Agreement (Krippendorff’s α)', '0.43', 'Human PURE benchmark: 0.5–0.9']}
+/>
+
+Claude broke each task into smaller steps and played a more skeptical, time-pressured student, so it
+caught interaction details Gemini grouped together. Gemini noticed real strengths Claude
+underweighted. I treated every AI output as a candidate finding: I accepted 11 of 13 after checking them
+against the screenshots, corrected one from an earlier run, and rejected one that was a product
+decision, not a usability problem.
+
+<FigureRow
+  items={[
+    {
+      src: '/cases/notebooklm/screen-source-modal.webp',
+      alt: 'The add-source pop-up in NotebookLM, titled Create Audio and Video Overviews from websites, with a URL field at the top and upload options below.',
+      label: 'New from AI: the upload pop-up is titled for making videos, not adding a source',
+    },
+    {
+      src: '/cases/notebooklm/screen-quiz-results.webp',
+      alt: 'The NotebookLM quiz results screen showing 3 out of 10 correct, a donut chart and a topics covered list, with no question-by-question review.',
+      label: 'Results show a score and topics, but no question-by-question review',
+    },
+  ]}
+  caption="Screenshots of the live NotebookLM interface, captured on March 26–27, 2026, during the AI evaluation."
+/>
+
+<Section
+  id="insights"
+  number="04"
+  label="What I learned"
+  title="Seven findings, checked across methods"
+/>
+
+Before calling anything a finding, I checked how many methods saw it. This is how they agreed:
+
+<EvidenceMatrix
+  methods={['Think-aloud', 'Task metrics', 'PURE', 'AI: Claude', 'AI: Gemini']}
+  rows={[
+    {
+      finding: 'The video wait gives no useful feedback',
+      how: 'All 5 students frustrated; 793 s average, 40% errors; 2 of 3 experts rated it 3; both models flagged visibility of system status.',
+      by: ['Think-aloud', 'Task metrics', 'PURE', 'AI: Claude', 'AI: Gemini'],
+    },
+    {
+      finding: 'Upload options confuse people used to ChatGPT',
+      how: 'Two students pasted the essay as a prompt; slowest upload was 271 s; E1 flagged the grouping; both models flagged the two URL paths.',
+      by: ['Think-aloud', 'Task metrics', 'PURE', 'AI: Claude', 'AI: Gemini'],
+    },
+    {
+      finding: 'There is no way to cancel a generation',
+      how: 'Students abandoned instead of cancelling; E3 named it a user control failure; Claude flagged it again.',
+      by: ['Think-aloud', 'PURE', 'AI: Claude'],
+    },
+    {
+      finding: 'The quiz is the strongest tool',
+      how: '100% completion and 6.4/7 ease; experts praised its speed; both models called the source-based answer explanations the best interaction.',
+      by: ['Think-aloud', 'Task metrics', 'PURE', 'AI: Claude', 'AI: Gemini'],
+    },
+    {
+      finding: 'Moving through the quiz is unclear',
+      how: 'E1 and E3 had to scroll to find “Next”; both models flagged the layout; Claude found that “Next” also submits the answer.',
+      by: ['PURE', 'AI: Claude', 'AI: Gemini'],
+    },
+    {
+      finding: 'The results screen doesn’t close the loop',
+      how: 'E1 called it boring; Claude found no question-by-question review. Gemini valued the topics list, which is also true.',
+      by: ['PURE', 'AI: Claude'],
+    },
+    {
+      finding: 'Quiz length is hidden until the end',
+      how: '“Fewer, Standard, More” show no numbers; the quiz turned out to be 10 questions. Found by Claude, confirmed in screenshots.',
+      by: ['AI: Claude'],
+    },
+  ]}
+/>
+
+From that evidence, I wrote four insights:
+
+<Insights
+  items={[
+    {
+      who: 'Students',
+      title: 'A silent wait feels like a failure.',
+      evidence:
+        'People would accept a long wait if they could plan around it. What they couldn’t accept was not knowing whether it was working, so they clicked again or gave up.',
+      soWhat:
+        'Show a time estimate, real progress and a cancel option, and say it is safe to keep working.',
+    },
+    {
+      who: 'First-time users',
+      title: 'People bring ChatGPT habits with them.',
+      evidence:
+        'Students and one expert typed or pasted into the chat first. The upload pop-up, titled for making videos, did not tell them where a source goes.',
+      soWhat:
+        'Retitle the pop-up “Add a source”, separate links from files, and guide first-time users.',
+    },
+    {
+      who: 'Students',
+      title: 'The quiz works. The details leak trust.',
+      evidence:
+        'Everyone completed it and liked it, but experts and AI found a hidden button, an answer that submits without warning and no review at the end.',
+      soWhat:
+        'Show quiz length, separate select from submit, and add a question-by-question review.',
+    },
+    {
+      who: 'Researchers',
+      title: 'Each method sees a different layer.',
+      evidence:
+        'Students showed the feeling, experts named the principle, AI found small interaction details fast, but two AI models only agreed moderately (α 0.43).',
+      soWhat:
+        'Use AI for a fast first pass, experts to name fixes, and people for trust-critical flows.',
+    },
+  ]}
+/>
+
+Some needs pulled against each other, so I designed recommendations for the trade-off instead of
+picking a side:
+
+<Tensions
+  items={[
+    {
+      a: 'Speed',
+      b: 'transparency',
+      note: 'Engineering may not make videos faster soon; a clear wait helps right away.',
+    },
+    {
+      a: 'Novice',
+      b: 'expert',
+      note: 'Experts rated upload easy while beginners struggled. Design for the first visit.',
+    },
+    {
+      a: 'Scale',
+      b: 'reliability',
+      note: 'AI can evaluate in hours, but its findings still need a human check.',
+    },
+    {
+      a: 'Simple',
+      b: 'satisfying',
+      note: 'A clean results screen still needs a moment of closure and something to learn from.',
+    },
+  ]}
+/>
+
+I also checked my own assumptions against the evidence:
+
+<Assumptions
+  items={[
+    {
+      claim: 'The video problem is only about server speed',
+      verdict: 'not supported',
+      note: 'Experts and AI showed it is also missing feedback and control. Those are design fixes.',
+    },
+    {
+      claim: 'New users will expect to type prompts like ChatGPT',
+      verdict: 'supported',
+      note: 'Seen in two students, one expert and both AI personas.',
+    },
+    {
+      claim: 'Five participants are enough to find the main problems',
+      verdict: 'supported',
+      note: 'The top problem appeared in every session and every method.',
+    },
+    {
+      claim: 'SUS and SEQ scores from five people generalize',
+      verdict: 'not supported',
+      note: 'Too few people for statistics. I used them as signals next to what people said.',
+    },
+    {
+      claim: 'The Studio panel is hard to find',
+      verdict: 'partly',
+      note: 'True for first-time users before an interface update; with the current screens, both models rated it easy.',
+    },
+    {
+      claim: 'Two AI evaluators will agree with each other',
+      verdict: 'not supported',
+      note: 'α 0.43, below the human expert range. Their disagreement pointed to ambiguous screens.',
+    },
+  ]}
+/>
+
+<Section
+  id="fixes"
+  number="05"
+  label="Recommended fixes"
+  title="Make the wait clear, then polish the quiz"
+/>
+
+I didn’t design a new product. As a researcher, my job was to give the NotebookLM team specific,
+testable fixes. To make the top ones concrete, I sketched what they could look like.
+
+<Figure
+  src="/cases/notebooklm/wait-fix.webp"
+  alt="Two panels side by side. Today: a spinner with Generating Video Overview, This may take a while. Proposed: a time estimate of 5 to 10 minutes, about 6 minutes left, a progress bar at step 2 of 4, a Cancel button and a note that you can keep working."
+  caption="The top fix, as a concept: a time range, real progress, a cancel button and permission to keep working. Recreated in the NotebookLM style; not a Google design."
+  wide
+  width={2400}
+  height={1024}
+/>
+
+<Figure
+  src="/cases/notebooklm/quiz-fix.webp"
+  alt="Three proposed quiz changes: question counts on the Fewer, Standard and More options; a Submit answer button separate from Next; and a results screen with a question-by-question review."
+  caption="Three quiz fixes, as concepts: show the time commitment, give each button one meaning, and close the learning loop."
+  wide
+  width={3280}
+  height={1152}
+/>
+
+<DataTable
+  caption="Every recommendation, ranked by how many methods found the issue"
+  head={['#', 'Recommendation', 'Heuristics', 'Found by', 'Effort']}
+  rows={[
+    [
+      '1',
+      'Time estimate, progress bar and cancel for video generation',
+      '#1, #3',
+      'All three studies',
+      'Medium',
+    ],
+    [
+      '2',
+      'Retitle the upload pop-up “Add a source” and give links one clear entry point',
+      '#2, #4, #6',
+      'All three studies',
+      'Low',
+    ],
+    [
+      '3',
+      'Separate answer selection from submission, and pin the button in view',
+      '#3, #4, #7',
+      'PURE + AI',
+      'Medium',
+    ],
+    ['4', 'Add a question-by-question review to quiz results', '#1, #8, #9', 'PURE + AI', 'Medium'],
+    [
+      '5',
+      'Show how many questions “Fewer”, “Standard” and “More” mean',
+      '#2, #6',
+      'AI, confirmed in screenshots',
+      'Low',
+    ],
+    ['6', 'Replace the Studio breadcrumb with a clear Back button', '#3, #4', 'PURE + AI', 'Low'],
+    ['7', 'Use real preview frames for video styles', '#6, #7', 'AI (both models)', 'Low'],
+    [
+      '8',
+      'Guide first-time users from upload to Studio to quiz',
+      '#6, #10',
+      'Think-aloud + PURE',
+      'Medium',
+    ],
+    [
+      '9',
+      'Lead with source-only answers and explanations in onboarding',
+      'Strategic',
+      'All three studies (positive)',
+      'Low',
+    ],
+  ]}
+/>
+
+<Callout label="A strength worth protecting">
+  Students trusted NotebookLM because it only uses their own sources, and both AI evaluators called
+  the quiz’s source-based explanations the best interaction in the study. Every fix above should
+  keep that intact.
+</Callout>
+
+<Section
+  id="methods"
+  number="06"
+  label="Comparing the methods"
+  title="Each method answered something the others couldn’t"
+/>
+
+Running three methods on the same tasks gave me a rare side-by-side view of what each one is good
+for. This is the part I’d share with any research team planning an evaluation.
+
+<DataTable
+  caption="When to use each method, based on this study"
+  head={['', 'Think-aloud (users)', 'PURE (experts)', 'AI evaluation']}
+  rows={[
+    [
+      'Best for',
+      'Real behaviour, feelings, trust, giving up',
+      'Naming the broken principle, fast triage',
+      'A fast first pass, new ideas to test',
+    ],
+    [
+      'Found here',
+      'The 13-minute wait and how it felt',
+      'No cancel: what users felt but couldn’t name',
+      'Upload pop-up title, hidden quiz length',
+    ],
+    [
+      'Missed here',
+      'The hidden quiz button (users worked around it)',
+      'How intense the wait felt',
+      'Real emotion; one model missed the pop-up title',
+    ],
+    [
+      'Cost',
+      'High: recruiting, sessions, transcripts',
+      'Medium: expert time',
+      'Low: hours, no recruiting',
+    ],
+  ]}
+/>
+
+<KeyInsight label="My recommended order">
+  Use AI evaluation the day a new Studio tool launches, to catch obvious problems in hours. Follow
+  with a PURE review to name specific fixes. Save think-aloud testing for the flows where trust and
+  emotion matter most, like long AI generations and a first upload.
+</KeyInsight>
+
+<Section
+  id="handover"
+  number="07"
+  label="What I delivered"
+  title="Three reports and one ranked plan"
+/>
+
+Each study ended with its own report and presentation. Together they built one argument, with the
+evidence getting stronger each time.
+
+<Board
+  src="/cases/notebooklm/timeline/pure-comparison.webp"
+  pdf="/cases/notebooklm/docs/pure-report.pdf"
+  title="PURE study report"
+  alt="A page from the PURE report comparing the usability study and the PURE study issue by issue."
+  caption="From the PURE report: comparing what students and experts found, issue by issue. Open it to read the full report."
+/>
+
+<NextSteps
+  items={[
+    {
+      icon: 'check',
+      title: 'Test the progress concept',
+      text: 'Prototype the time estimate, progress and cancel, and re-run Task 2 with five new students.',
+    },
+    {
+      icon: 'chart',
+      title: 'Measure what changes',
+      text: 'Track video abandonment, repeat clicks during generation and ease ratings before and after.',
+    },
+    {
+      icon: 'users',
+      title: 'Widen the sample',
+      text: 'Include older and less tech-confident learners, and enough people for SUS to mean something.',
+    },
+    {
+      icon: 'layers',
+      title: 'Standardize AI evaluation',
+      text: 'Ground every AI run in screenshots, use the same step breakdown, and always validate by hand.',
+    },
+  ]}
+/>
+
+<Section id="reflection" number="08" label="Reflection" title="What I’m taking with me" />
+
+The honest outcome: this was an independent study, so none of these fixes have shipped. What I can
+stand behind is the reasoning. The top recommendation isn’t my opinion; it is what students, experts
+and two AI models all found on their own.
+
+<Lessons
+  items={[
+    {
+      title: 'Listen past the first complaint',
+      text: 'Students said “it’s slow”. What they meant was “I don’t know what’s happening”. That reframe turned an engineering problem into a design fix.',
+    },
+    {
+      title: 'Define your scale before you need it',
+      text: 'One expert rated the slowest step “easy” because it wasn’t mentally hard. Next time I’ll explain what 1, 2 and 3 mean with examples.',
+    },
+    {
+      title: 'Ground AI in evidence',
+      text: 'An early AI run, based on descriptions, wrongly rated the Studio panel hard to find. With real screenshots, both models rated it easy. AI needs to see what users see.',
+    },
+    {
+      title: 'Disagreement is data',
+      text: 'The screens where my two AI evaluators disagreed most were the ones most in need of a real user test. I now look for disagreement on purpose.',
+    },
+  ]}
+/>
+
+**What I’d do differently.** I would add the Single Ease Question to the plan from the start
+instead of adding it partway through, and recruit a more varied group, so the numbers could carry
+more weight next to the stories.
+
+_Thank you to the five students and three UX evaluators who gave me their time._

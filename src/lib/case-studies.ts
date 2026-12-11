@@ -54,6 +54,10 @@ export interface CaseStudyMeta {
   team?: string
   timeline: string
   methods: string[]
+  /** Heading for the methods row in the summary box. Defaults to "Methods". */
+  methodsLabel?: string
+  /** Optional grouping of the methods by phase; `icon` is an IconName from components/case/icons. */
+  methodGroups?: { label: string; icon?: string; methods: string[] }[]
   tracks: Track[]
   order: number
   /** Thumbnail in /public, e.g. /work/omnipay.jpg (3:2 works best). */
@@ -73,6 +77,8 @@ export interface CaseStudyMeta {
   status?: string
   /** Background tint behind the screens on the cover and hero. */
   tint?: string
+  /** A line shown before "What I owned", e.g. to credit the team. */
+  teamNote?: string
   /** "What I owned": scope cards. */
   owned?: Stat[]
   /** "Results": metric cards. Only numbers you can stand behind. */
@@ -81,6 +87,18 @@ export interface CaseStudyMeta {
   workstreams?: Workstream[]
   /** Store listings or live links. */
   links?: ExternalLink[]
+  /** Heading for the results stat cards (default "Results"). */
+  resultsLabel?: string
+  /** A short video summary, shown in place of the hero image. */
+  video?: {
+    src: string
+    poster: string
+    captions?: string
+    title: string
+    duration: string
+    /** The same video on YouTube, linked under the player. */
+    youtube?: string
+  }
 }
 
 export interface CaseStudy extends CaseStudyMeta {

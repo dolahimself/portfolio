@@ -1,8 +1,10 @@
 import { Link, useParams } from 'react-router'
 import { CaseCover } from '../components/CaseCover'
 import { CaseSummary } from '../components/CaseSummary'
+import { VideoSummary } from '../components/case/CaseBlocks'
 import { ScreenGallery, StatCards, Workstreams } from '../components/ProjectSections'
 import { ScreenFan } from '../components/ScreenFan'
+import { Icon } from '../components/case/icons'
 import { site } from '../content/site'
 import { caseStudies, getCaseStudy, getNextCaseStudy, metaLine } from '../lib/case-studies'
 import { NotFound } from './NotFound'
@@ -58,27 +60,42 @@ export function CaseStudyPage() {
         </div>
       </header>
 
-      <div className="mt-12 aspect-[3/2] overflow-hidden rounded-xl md:aspect-[21/9]">
-        {screens.length ? (
-          <ScreenFan screens={screens} tint={study.tint} size="hero" />
-        ) : (
-          <CaseCover study={study} index={caseStudies.indexOf(study)} />
-        )}
-      </div>
-
-      {Boolean(study.owned?.length || study.results?.length) && (
-        <div className="mt-12 grid gap-10 md:grid-cols-2">
-          {study.owned?.length ? <StatCards title="What I owned" stats={study.owned} /> : null}
-          {study.results?.length ? <StatCards title="Results" stats={study.results} /> : null}
+      {study.video ? (
+        <VideoSummary {...study.video} />
+      ) : (
+        <div className="mt-12 aspect-[3/2] overflow-hidden rounded-xl md:aspect-[21/9]">
+          {screens.length ? (
+            <ScreenFan screens={screens} tint={study.tint} size="hero" />
+          ) : (
+            <CaseCover study={study} index={caseStudies.indexOf(study)} />
+          )}
         </div>
       )}
 
-      <div className="mt-12 max-w-3xl">
+      {study.teamNote && (
+        <p className="mt-12 flex max-w-3xl items-center gap-3 text-ink">
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-ink text-white">
+            <Icon name="users" />
+          </span>
+          <span className="leading-relaxed">{study.teamNote}</span>
+        </p>
+      )}
+
+      {Boolean(study.owned?.length || study.results?.length) && (
+        <div className={`${study.teamNote ? 'mt-6' : 'mt-12'} grid gap-10 md:grid-cols-2`}>
+          {study.owned?.length ? <StatCards title="What I owned" stats={study.owned} /> : null}
+          {study.results?.length ? (
+            <StatCards title={study.resultsLabel ?? 'Results'} stats={study.results} />
+          ) : null}
+        </div>
+      )}
+
+      <div className="mt-12">
         <CaseSummary study={study} />
         {study.nda && (
           <p className="mt-6 rounded-xl bg-canvas p-4 text-sm">
             {screens.length
-              ? 'Parts of this work are confidential, so I only show what is public. Screens are from the public store listing. '
+              ? 'Parts of this work are confidential, so I only show what is public. '
               : 'This project is under NDA. Visuals are recreated or redacted. '}
             <a href={mailto} className="text-accent underline">
               Ask me for a detailed walkthrough.
@@ -93,7 +110,7 @@ export function CaseStudyPage() {
         </div>
       )}
 
-      <div className="prose prose-lg mt-12 max-w-3xl prose-headings:font-bold prose-headings:tracking-tight prose-a:text-accent">
+      <div className="case-body prose prose-lg mt-12 max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-accent">
         <Content />
       </div>
 

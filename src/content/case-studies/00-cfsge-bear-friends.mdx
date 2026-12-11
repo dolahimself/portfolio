@@ -1,0 +1,1414 @@
+---
+title: 'Bear Friends: giving a foundation its time back'
+slug: cfsge-bear-friends
+company: Child & Family Services of Grand Erie Foundation
+summary: The Foundation asked us to grow its community of monthly donors. Our research showed the real limit was the director’s time, so we designed two connected tools that collect real impact stories safely and turn them into personal donor emails in minutes.
+outcome: An estimated 30–40 hours a year handed back to the Foundation’s only staff member, built on tools the agency already owns. The client said it “matches or exceeds what we were expecting.”
+role: Product Designer
+team: Five MSc UX Design students (Team Fusion55), working with the Foundation, agency IT, social workers and donors
+timeline: Sept – Dec 2026
+methodsLabel: Research methods
+methodGroups:
+  - {
+      label: 'Discover',
+      icon: search,
+      methods: [Secondary research, Service safari, Competitive analysis],
+    }
+  - {
+      label: 'Listen and measure',
+      icon: users,
+      methods: [Semi-structured interviews, Co-creation, Workflow shadowing, Surveys],
+    }
+  - {
+      label: 'Make sense',
+      icon: layers,
+      methods: [Affinity and journey mapping, Platform comparison, Concept critique],
+    }
+  - {
+      label: 'Test',
+      icon: check,
+      methods: [Prototyping, Think-aloud usability testing, SEQ ratings],
+    }
+methods:
+  [
+    Secondary research,
+    Service safari,
+    Competitive analysis,
+    Semi-structured interviews,
+    Co-creation,
+    Workflow shadowing,
+    Surveys,
+    Affinity and journey mapping,
+    Platform comparison,
+    Concept critique,
+    Think-aloud usability testing,
+    SEQ ratings,
+    Prototyping,
+  ]
+tracks: [research, design, engineering]
+order: 0
+kind: Client project
+platforms: [Microsoft Teams, Web]
+status: Handed over to the client
+cover: /cases/cfsge/cover.webp
+tint: '#fbf3e6'
+video:
+  src: /cases/cfsge/summary.mp4
+  poster: /cases/cfsge/video-poster.webp
+  title: The whole project in 90 seconds, from the problem to what we handed over.
+  duration: '1:30'
+  youtube: 'https://youtu.be/IbkZH5WNG6Q'
+links:
+  - { label: 'Try the Desk', href: 'https://bears-friends-desk.vercel.app' }
+  - { label: 'Try the Teams chatbot', href: 'https://695-teams-bot.vercel.app' }
+  - { label: 'Watch promotional video', href: 'https://youtu.be/_JE8qxBj7_Y' }
+teamNote: 'This project was carried out by a team of five MSc UX Design students (Team Fusion55) at Wilfrid Laurier University. Below is the part I owned.'
+owned:
+  - { value: 'Research', label: 'Semi-structured interviews and moderated usability tests' }
+  - { value: 'Synthesis', label: 'Affinity mapping, insights and assumption checks' }
+  - { value: 'Design + build', label: 'Design and build of both working prototypes' }
+  - { value: 'Feasibility', label: 'Mapped the solution to agency IT and costed the build' }
+resultsLabel: Research at a glance
+results:
+  - { value: '11', label: 'Stakeholder interviews' }
+  - { value: '30', label: 'Survey responses across 2 surveys' }
+  - { value: '4 rounds', label: 'Of moderated usability testing' }
+  - { value: '~30–40 h', label: 'Estimated time saved each year' }
+---
+
+import {
+  Assumptions,
+  Benchmarks,
+  Board,
+  Brief,
+  Constraints,
+  NextSteps,
+  Bars,
+  Callout,
+  Changes,
+  Concepts,
+  Contents,
+  DataTable,
+  Figure,
+  FigureRow,
+  Hmw,
+  Insights,
+  JourneyMap,
+  Lessons,
+  MethodMix,
+  Numbers,
+  PullQuote,
+  QuoteWall,
+  Section,
+  ServiceFlow,
+  TaskResults,
+  Tensions,
+  Tldr,
+  ResearchTimeline,
+  EvidenceMatrix,
+  Workflow,
+} from '../../components/case/CaseBlocks'
+
+<Tldr
+  items={[
+    {
+      label: 'The problem',
+      text: 'A foundation that has been operating for four years, with one staff member, wanted monthly donors. Its monthly program was live, but donor giving was one-off.',
+    },
+    {
+      label: 'What we found',
+      text: 'Mixed-methods research showed donors wanted real stories about the impact of their donations, and proper feedback. Producing both depended on one person, by hand, and the stories rarely reached her.',
+    },
+    {
+      label: 'What we made',
+      text: 'A Teams chatbot for social workers to share stories safely, and a Desk where the Foundation reviews them and sends personal donor emails.',
+    },
+    {
+      label: 'What changed',
+      text: 'An estimated 30–40 hours a year back for relationships, on Microsoft tools the agency already runs. Not yet built for real; next comes a pilot.',
+    },
+  ]}
+/>
+
+<Contents
+  items={[
+    { id: 'context', label: 'Context' },
+    { id: 'problem', label: 'The real problem' },
+    { id: 'research', label: 'Mixed-methods research' },
+    { id: 'timeline', label: 'Research timeline' },
+    { id: 'insights', label: 'What we learned' },
+    { id: 'ideas', label: 'Ideas' },
+    { id: 'solution', label: 'The solution' },
+    { id: 'testing', label: 'Testing and iteration' },
+    { id: 'handover', label: 'Handover' },
+    { id: 'reflection', label: 'Reflection' },
+  ]}
+/>
+
+<Section
+  id="context"
+  number="01"
+  label="Context"
+  title="Imagine you run a foundation with a small team"
+/>
+
+Child & Family Services of Grand Erie supports children, youth and families across the region. Its
+Foundation raises the money for the extras the agency can’t fund itself: holiday gifts, summer camp,
+school supplies, bursaries, cultural programs. The Foundation is only about four years old. It runs
+with a small team, and one director manages all of its operations.
+
+The director knows most donors personally and tells them the stories herself. But everything runs
+through her: every thank-you, every newsletter, every donor’s request for feedback, and every request
+to frontline staff for a story she can share. The Foundation’s monthly giving program, **Friends of
+the Foundation**, was live, but donations were still one-off gifts.
+
+<Figure
+  src="/cases/cfsge/foundation.webp"
+  alt="Illustration of a foundation director at her desk, surrounded by notifications: a donor inquiry, Teams messages, a board report reminder and a donor asking where their gift went."
+  caption="We opened our final client demo presentation video with this picture, because it was the director’s actual day. Illustration: Team Fusion55."
+  width={1600}
+  height={900}
+/>
+
+<Brief>
+  Redesign the giving experience so current and new donors become an engaged community of monthly
+  supporters.
+</Brief>
+
+<Constraints
+  title="The constraints we were given, and kept"
+  items={[
+    {
+      icon: 'platform',
+      title: 'Stay on CanadaHelps',
+      text: 'The Foundation can’t change its donation platform and has no budget to migrate.',
+    },
+    {
+      icon: 'coin',
+      title: 'No big monthly bills',
+      text: 'A large monthly cost won’t get Board approval. A one-time cost is rather easier to approve.',
+    },
+    {
+      icon: 'shield',
+      title: 'Protect children and families',
+      text: 'No identifying photos or details, ever. We could not speak to them.',
+    },
+    {
+      icon: 'clock',
+      title: 'Easy to keep running',
+      text: 'Whatever we designed had to be practical for the director to run day to day.',
+    },
+  ]}
+/>
+
+<Section
+  id="problem"
+  number="02"
+  label="The real problem"
+  title="The brief was about donors. The bottleneck was the director’s time."
+/>
+
+We started where the brief pointed: the donor. Our team walked through the monthly giving flow as a
+new donor would and screen-recorded it (a service safari). The payment itself worked. What came after
+didn’t: a thank-you page that redirected after five seconds, a generic email, then silence.
+
+<JourneyMap
+  stages={['Arrival', 'Donation details', 'Payment', 'Confirmation', 'After the redirect']}
+  feelings={[
+    { score: 0, thought: 'What does this organization do?' },
+    { score: 0, thought: 'How many steps is this? Am I almost done?' },
+    { score: 0, thought: 'Low friction, routine.' },
+    { score: -1, thought: 'Did that work? Am I a Friend now?' },
+    { score: -2, thought: '…is that it?' },
+  ]}
+  rows={[
+    {
+      label: 'Touchpoint',
+      cells: [
+        'Friends of the Foundation page',
+        'Donation form: amount, frequency, basic info',
+        'Payment fields',
+        'Thank-you page with a countdown',
+        'Generic page and follow-up email',
+      ],
+    },
+    {
+      label: 'Pain point',
+      cells: [
+        'Three competing calls to action',
+        'No progress indicator',
+        'None observed',
+        'Auto-redirect in 5 seconds; no welcome, no next step',
+        'Same silence; the email offers nothing further',
+      ],
+    },
+    {
+      label: 'Opportunity',
+      cells: [
+        'Learn what brings people here',
+        'Show how long this takes',
+        'Keep it simple',
+        'Say “you’re now a Friend”',
+        'A “what happens next” moment and a first glimpse of impact',
+      ],
+    },
+  ]}
+/>
+
+The most important moment, right after someone commits, was spent on a countdown. That looked like a
+design problem with a design answer: a better welcome, a better follow-up. Then we asked who would
+write and send that welcome every month.
+
+<PullQuote
+  quote="A webpage is not a community, and a payment option is not an experience."
+  who="The Foundation’s director"
+/>
+
+So we reframed. The donor experience only gets better if the person producing it gets time back.
+We carried two challenges through the whole project:
+
+<Hmw
+  items={[
+    'help donors feel recognized and see real impact, without the director writing every message by hand?',
+    'collect real, consented stories from frontline staff, without adding work for them or pressure on families?',
+    'simplify the director’s routine work, so she can spend her time on relationships?',
+  ]}
+/>
+
+<Section
+  id="research"
+  number="03"
+  label="Mixed-methods research"
+  title="We designed around the people doing, giving and receiving"
+/>
+
+A foundation like this is a small system of people, and no single method could see all of it.
+Interviews told us **why** people act the way they do. Measurements told us **how much** and **how
+many**. Desk research told us **what was already possible**. We chose each method for what the
+others couldn’t tell us, then checked every finding against more than one source before designing
+on it.
+
+<MethodMix
+  groups={[
+    {
+      kind: 'Qualitative',
+      question: 'Why do people act the way they do?',
+      methods: [
+        { name: 'Semi-structured stakeholder interviews', count: '11' },
+        { name: 'Workflow shadowing (observation)', count: '2 sessions' },
+        { name: 'Co-creation with a child protection worker', count: '1' },
+        { name: 'Service safari of the donation flow', count: '4 min' },
+        { name: 'Think-aloud usability testing', count: '4 rounds' },
+        { name: 'Concept critique: client, peers, professor', count: 'Multiple pitches' },
+      ],
+    },
+    {
+      kind: 'Quantitative',
+      question: 'How much, and how many?',
+      methods: [
+        { name: 'Surveys of donors and staff', count: '30 responses' },
+        { name: 'Timed steps of the thank-you workflow', count: '5 steps' },
+        { name: 'Task ease ratings (SEQ, 1–7)', count: '8 tasks' },
+        { name: 'Email clarity and trust ratings (1–5)', count: '3 emails' },
+        { name: 'Re-timed workflow on the prototype', count: 'Estimates' },
+      ],
+    },
+    {
+      kind: 'Desk research',
+      question: 'What already exists, and what’s possible?',
+      methods: [
+        { name: 'Secondary research: reports, website, brief', count: '7 sources' },
+        { name: 'Competitive analysis', count: '13 programs' },
+        { name: 'Donor platform comparison', count: '4 platforms' },
+        { name: 'CanadaHelps tools walkthrough', count: '1 guide' },
+      ],
+    },
+  ]}
+  why="Triangulating mattered most where the stakes were highest: the director’s workload was described in interviews, then timed in shadowing; donors’ wish for stories came up in interviews, then in 75% of survey answers, then again in testing."
+/>
+
+<h3 id="timeline">The research, step by step</h3>
+
+Here is every research activity in order: when it happened, how we ran it, what we got from it, and
+how it shaped the next step.
+
+<ResearchTimeline
+  note="Dates follow our course milestones, from the first client meeting on September 28 to the final presentation on December 7. Individual sessions fell within each window. Artifacts are our actual research boards, shown small to protect participants’ names."
+  phases={[
+    {
+      label: 'Discover',
+      dates: 'Sept 28 – Oct 5',
+      milestone: 'First client meeting Sept 28 · research plan due Oct 5',
+      stages: [
+        {
+          method: 'Client kickoff and secondary research',
+          kind: 'Desk research',
+          how: 'We met the Foundation director for a Q&A on the brief, then read the project brief, two annual reports, the special projects list, the Foundation’s own pitch deck, its website and its CanadaHelps charity profile.',
+          artifact: {
+            src: '/cases/cfsge/timeline/literature-review.webp',
+            pdf: '/cases/cfsge/docs/literature-review.pdf',
+            alt: 'Secondary research board summarising the project brief, annual reports, special projects and the Foundation website.',
+            caption: 'Secondary research board: client documents and website audit.',
+          },
+          stats: [
+            { value: '1', label: 'staff member runs the Foundation' },
+            { value: '~2,000', label: 'donors across 5 regions' },
+            { value: '0', label: 'active monthly Friends' },
+          ],
+          got: [
+            'The Foundation is about four years old and funds the extras the agency can’t, like camps and holiday gifts.',
+            'Fixed constraints: keep CanadaHelps, avoid big monthly costs, never identify children or families.',
+            'The client’s own picture of success: a personal, “Spotify Wrapped”-style view of impact.',
+          ],
+          next: 'A research plan built around four groups: the director, frontline staff, IT and donors.',
+        },
+        {
+          method: 'Service safari',
+          kind: 'Qualitative',
+          how: 'Our team went through the live Friends of the Foundation monthly donation as a new donor would, screen-recorded with no narration, then annotated every screen.',
+          artifact: {
+            src: '/cases/cfsge/timeline/service-safari-board.webp',
+            pdf: '/cases/cfsge/docs/service-safari.pdf',
+            alt: 'Mixed methods board with annotated screenshots of the monthly donation flow, before and after the dedication toggle.',
+            caption: 'Service safari: annotated screens of the donation flow.',
+          },
+          stats: [
+            { value: '4 min', label: 'to become a monthly donor' },
+            { value: '5 s', label: 'before the thank-you page redirects' },
+          ],
+          got: [
+            'A post-donation void: no welcome, no “what happens next,” and an email that adds nothing.',
+            'An optional e-card flow that interrupts the simple path to giving monthly.',
+            'No progress indicator, and no moment that explains what a monthly gift funds.',
+          ],
+          next: 'A question to benchmark: how do others turn the moment after giving into a relationship?',
+        },
+        {
+          method: 'Competitive analysis',
+          kind: 'Desk research',
+          how: 'We benchmarked 13 giving programs and products, from national and local foundations to Kiva and Spotify Wrapped, and noted what each focuses on: connection, belonging or agency.',
+          artifact: {
+            src: '/cases/cfsge/timeline/competitive-analysis-1.webp',
+            pdf: '/cases/cfsge/docs/competitive-analysis-1.pdf',
+            more: [
+              { pdf: '/cases/cfsge/docs/competitive-analysis-2.pdf', label: 'Open board 2 of 2' },
+            ],
+            alt: 'Competitive analysis wall of screenshots from charity websites and campaigns, with notes beside each.',
+            caption: 'Competitive analysis wall, with a note on what CFSGE could learn from each.',
+          },
+          stats: [{ value: '13', label: 'programs benchmarked' }],
+          got: [
+            'Impact explained as who, why and how (Children’s Aid Foundation of Canada).',
+            'Control up front: how to change, pause or cancel (Brant Community Foundation).',
+            'Belonging around a shared commitment (BIGS), and short specific updates over glossy ones (Kiva).',
+            'One-child sponsorship models raise ethical problems in child welfare, so we ruled them out.',
+          ],
+          next: 'Hypotheses about impact, belonging and control to test with real donors and staff.',
+        },
+      ],
+    },
+    {
+      label: 'Listen and measure',
+      dates: 'Oct 5 – Oct 19',
+      milestone: 'Research insights due Oct 19',
+      stages: [
+        {
+          method: 'Semi-structured stakeholder interviews',
+          kind: 'Qualitative',
+          how: 'Conversations guided by a short set of open questions, with the director (three meetings), the agency’s IT director and fundraising lead, a child protection worker in a co-creation session, and three donors: a community leader, a business sponsor and a funder from another organization. Each one was analyzed on its own affinity board, with a “so what” for every cluster.',
+          artifact: {
+            src: '/cases/cfsge/timeline/interviews-board.webp',
+            pdf: '/cases/cfsge/docs/interviews.pdf',
+            alt: 'Six affinity boards, one per interview analysis, each with clustered sticky notes, tensions and assumption checks.',
+            caption:
+              'One affinity board per interview: clusters, “so what” notes, tensions and assumption checks.',
+          },
+          stats: [
+            { value: '11', label: 'interviews across the project' },
+            { value: '4', label: 'stakeholder groups' },
+          ],
+          got: [
+            'Director: thank-yous depend on her noticing each gift; routine work crowds out relationships.',
+            'Child protection worker: stories exist every week, but timing and families come first.',
+            'IT: fewer platforms; CanadaHelps likely connects through a CSV export.',
+            'Donors: get my name right, show real impact, and say plainly where money goes.',
+          ],
+          next: 'Shadowing, to measure the workload the director described rather than rely on estimates.',
+        },
+        {
+          method: 'Workflow shadowing',
+          kind: 'Mixed',
+          how: 'We watched the director send real thank-yous and newsletters, timed every step, and listed every tool she touched.',
+          artifact: {
+            src: '/cases/cfsge/timeline/workflow-shadowing.webp',
+            pdf: '/cases/cfsge/docs/workflow-shadowing.pdf',
+            alt: 'Executive director workflow board: five manual steps with tools and measured time, and a 600-donation workload scenario.',
+            caption: 'Current-state workflow with measured times per step.',
+          },
+          stats: [
+            { value: '84–99 h', label: 'of thank-you work a year' },
+            { value: '4 of 65', label: 'workers replied to story requests' },
+            { value: '35%', label: 'opened the September newsletter' },
+          ],
+          got: [
+            'Five manual steps per thank-you, about a minute or more each, repeated for every donor.',
+            'A busy month of 250 donations could need 17 to 23 hours on these steps alone.',
+            'No channel existed for frontline staff to share stories.',
+          ],
+          next: 'A baseline: anything we designed had to cut these steps, and we could re-time it later.',
+        },
+        {
+          method: 'Donor survey',
+          kind: 'Quantitative',
+          how: 'An online survey for current and potential donors about content, trust, channels, frequency and barriers. 29 people took part, and 24 answered most questions. A second short survey later gathered staff and donor feedback, for 30 responses in total.',
+          artifact: {
+            src: '/cases/cfsge/timeline/survey-analysis.webp',
+            pdf: '/cases/cfsge/docs/survey-analysis.pdf',
+            alt: 'Survey analysis board with affinity clusters of survey results, tensions and assumption checks.',
+            caption: 'Survey analysis: results clustered into themes.',
+          },
+          stats: [
+            { value: '75%', label: 'want stories about people helped' },
+            { value: '96%', label: 'prefer email' },
+            { value: '50%', label: 'want updates every few months' },
+          ],
+          got: [
+            '75% chose clear spending reports as a trust factor; a named personal email appealed to 10 of 14.',
+            'Only 21% wanted monthly updates, even though the program is monthly.',
+            'Half of those not giving monthly questioned whether money would be used well.',
+          ],
+          next: 'Story-first emails, plain spending evidence, and donors choosing how often they hear from us.',
+        },
+      ],
+    },
+    {
+      label: 'Make sense and ideate',
+      dates: 'Oct 19 – Nov 2',
+      milestone: 'Concepts presented to the client · pitch on Nov 2',
+      stages: [
+        {
+          method: 'Affinity mapping and journey mapping',
+          kind: 'Mixed',
+          how: 'We pulled every interview, shadowing, survey and safari note into one affinity map, mapped the donor journey stage by stage, and wrote the tensions and assumption checks for each source.',
+          artifact: {
+            src: '/cases/cfsge/timeline/affinity-mapping.webp',
+            pdf: '/cases/cfsge/docs/affinity-mapping.pdf',
+            alt: 'Synthesis board with an affinity map, the donor journey map and opportunity areas.',
+            caption: 'Affinity map, journey map and opportunity areas.',
+          },
+          got: [
+            'Themes: impact clarity, community and belonging, from donation to relationship, control and flexibility.',
+            'A lens on the director as “the donor manager behind the experience.”',
+            'Four tensions to design for, such as automate versus authentic.',
+          ],
+          next: 'Three how-might-we questions, and the reframe: give the director time back first.',
+        },
+        {
+          method: 'Platform comparison and CanadaHelps check',
+          kind: 'Desk research',
+          how: 'We compared Zeffy, Yapla, DonorSnap and Keela on cost, automation and donor management, walked through the email tools CanadaHelps already offers, and wrote the director a step-by-step picture guide.',
+          artifact: {
+            src: '/cases/cfsge/timeline/platform-comparison.webp',
+            pdf: '/cases/cfsge/docs/platform-comparison.pdf',
+            alt: 'Platform comparison board with four donor-management platforms, their step-by-step processes and a comparison table.',
+            caption: 'Four platforms compared, process by process.',
+          },
+          stats: [
+            { value: '$50/mo', label: 'DonorSnap, plus $200 setup' },
+            { value: '$164/mo', label: 'Keela, billed annually' },
+          ],
+          got: [
+            'Every platform can send a thank-you. None of them solves where the stories come from.',
+            'New platforms add cost and moving parts, which IT wanted to avoid.',
+          ],
+          next: 'Build the story pipeline on tools the agency already runs, instead of buying another platform.',
+        },
+        {
+          method: 'Concepts and critique',
+          kind: 'Qualitative',
+          how: 'We developed three concepts and presented them to the client, classmates and our professor, who reviewed them for user value, originality, feasibility and UX.',
+          artifact: {
+            src: '/cases/cfsge/timeline/concept.webp',
+            pdf: '/cases/cfsge/docs/concept.pdf',
+            alt: 'Three concept sheets: Bear Friends Desk, The Bear’s Year and The Comfort Kit.',
+            caption: 'The three concept sheets we pitched.',
+          },
+          got: [
+            'Bear Friends Desk answered the root cause; the other two depended on the same story supply.',
+            'Hard questions: how is consent handled, what makes this different from Mailchimp, who maintains it?',
+            'Donors recruited through the director might not represent everyone.',
+          ],
+          next: 'Interviews and tests with social workers, more donors outside her circle, and a real cost estimate.',
+        },
+      ],
+    },
+    {
+      label: 'Test and iterate',
+      dates: 'Nov 2 – Nov 24',
+      milestone: 'Testing checkpoints Nov 9 and Nov 23 · final validation Nov 24',
+      stages: [
+        {
+          method: 'Moderated usability testing, four rounds',
+          kind: 'Mixed',
+          how: 'Think-aloud sessions with realistic tasks. A CFSGE manager tested the Desk at mid and high fidelity and rated each task 1–7 (SEQ). Three social workers and a supervisor tested the chatbot. Six readers reviewed three donor emails and rated their clarity and trust.',
+          artifact: {
+            src: '/cases/cfsge/timeline/usability-testing.webp',
+            pdf: '/cases/cfsge/docs/usability-testing.pdf',
+            alt: 'Usability testing boards for prototype versions 1 to 3, with sitemaps, key findings, iterations, chatbot feedback and donor email feedback.',
+            caption: 'Testing boards for prototype versions 1, 2 and 3.',
+          },
+          stats: [
+            { value: '6.7/7', label: 'average task ease on the mid-fi Desk' },
+            { value: '5/5 vs 3/5', label: 'the same monthly email, read two ways' },
+          ],
+          got: [
+            'Pre-ticked privacy boxes confused the reviewer, and the send step had too many layers.',
+            'Workers caught that our chatbot assumed permission; consent had to be explicit.',
+            'Donors wanted to choose how often they hear from us, and a story inside the email.',
+          ],
+          next: 'A list of changes after every round. Section 07 shows what we heard and what we changed.',
+        },
+        {
+          method: 'Peer studio exchange',
+          kind: 'Qualitative',
+          artifact: {
+            src: '/cases/cfsge/timeline/peer-review.webp',
+            pdf: '/cases/cfsge/docs/peer-review.pdf',
+            alt: 'Peer review board: feedback from two other studio teams on the Desk, grouped by issue.',
+            caption: 'Peer review board: what two other studio teams found in the Desk.',
+          },
+          how: 'Two other studio teams tested the Desk without any of our context, as fresh eyes looking for usability problems.',
+          got: [
+            '“Create Communication” didn’t tell anyone it makes donor emails.',
+            'Sent emails had no preview, and warnings looked like success messages.',
+          ],
+          next: 'Renamed it Create Donor Email and added a preview to sent emails; clearer status styles went on the fix list.',
+        },
+      ],
+    },
+    {
+      label: 'Validate and hand over',
+      dates: 'Nov 24 – Dec 7',
+      milestone: 'Final client presentation Dec 7',
+      stages: [
+        {
+          method: 'Feasibility check and workflow re-timing',
+          kind: 'Mixed',
+          how: 'I mapped each part of the service to tools the agency already uses, with IT’s guidance, costed the build at an Ontario engineer’s mean wage, and re-timed the director’s workflow on the prototype.',
+          artifact: {
+            src: '/cases/cfsge/timeline/feasibility-budget.webp',
+            pdf: '/cases/cfsge/docs/feasibility-budget.pdf',
+            alt: 'Budget and updated-state board with build hours, costs and the re-timed thank-you workflow.',
+            caption: 'Budget and the updated workflow, step by step.',
+          },
+          stats: [
+            { value: '~126 h', label: 'to build, or about $6,000 outsourced' },
+            { value: '1 min 39 s', label: 'to prepare a batch of emails' },
+            { value: '~30–40 h', label: 'saved a year (estimate)' },
+          ],
+          got: [
+            'Every job maps to Teams, SharePoint, Power Automate or a CanadaHelps export.',
+            'Built internally, it costs staff time plus about $35 a month.',
+          ],
+          next: 'The final presentation, and a pilot plan to measure real savings with real stories.',
+        },
+      ],
+    },
+  ]}
+/>
+
+### The details behind the timeline
+
+### Watching the work: every thank-you is built by hand
+
+Shadowing changed the project. We timed each step of a single thank-you, and the steps were all
+manual: find the donation, copy the contact into Outlook, adapt a template, personalize, send. Then
+again for the next donor.
+
+<Workflow
+  title="The director’s thank-you workflow, measured during shadowing"
+  steps={[
+    { step: 'Register the donation', tool: 'CanadaHelps, Outlook', time: '1–1.5 min per donation' },
+    { step: 'Create templates', tool: 'Word with AI', time: '2 h 30 min a month for 12 templates' },
+    { step: 'Find and sort contacts', tool: 'Databases, by hand', time: '1–1.5 min per contact' },
+    { step: 'Personalize the email', tool: 'Outlook', time: '1–1.5 min per email' },
+    { step: 'Send, one by one', tool: 'Outlook', time: 'Manual, every time' },
+  ]}
+  footer={
+    <>
+      That adds up to a fixed <strong className="text-white">84–99 hours a year</strong> of
+      thank-you work, plus time that grows with every gift. A busy month of 250 donations could take
+      <strong className="text-white"> 17 to 23 hours</strong> on these steps alone.
+    </>
+  }
+/>
+
+Two more numbers from those sessions stayed with us. When the director asked frontline workers for
+impact stories, **about 4 of 65 replied**. And her September newsletter went to 1,005 people; 355
+opened it.
+
+### What people told us
+
+We heard similar issues from very different participants. I’ve kept attributions to roles to
+protect the people who trusted us with their time.
+
+<QuoteWall
+  quotes={[
+    { quote: 'If I’m not at my desk, things don’t happen.', who: 'Foundation director' },
+    { quote: 'We can’t grow if I’m drowning where I am.', who: 'Foundation director' },
+    {
+      quote: 'AI is quite helpful… But I know it’s AI, it should be authentic.',
+      who: 'Foundation director',
+    },
+    {
+      quote:
+        'We also don’t want people in our community to feel like their stories are being used for money.',
+      who: 'Foundation director',
+    },
+    {
+      quote: 'Make sure you’ve got their name in there and make sure it’s correct.',
+      who: 'Donor and community leader',
+    },
+    { quote: 'The quote is just a blurb. It’s not really an impact.', who: 'Business sponsor' },
+    {
+      quote: 'I think it’s truly more about timing than it is willingness to want to share.',
+      who: 'Child protection worker',
+    },
+    {
+      quote:
+        'I can take my protection hat off and be a real person and be so excited to celebrate something with a family.',
+      who: 'Child protection worker',
+    },
+    {
+      quote:
+        'The fewer number of platforms, the fewer number of moving pieces and integrations is the better.',
+      who: 'Agency IT director',
+    },
+  ]}
+/>
+
+### What the surveys added
+
+The survey confirmed what donors said in interviews, and corrected one thing we were tempted to
+assume: that monthly donors want monthly emails.
+
+<Bars
+  title="What builds trust and connection"
+  note="Share of respondents who selected each option. 24 answered these questions."
+  items={[
+    { label: 'Want stories about people helped', n: 18, of: 24 },
+    { label: 'Clear spending reports build trust', n: 18, of: 24 },
+    { label: 'Prefer email over other channels', n: 23, of: 24 },
+  ]}
+/>
+
+<Bars
+  title="How often they want to hear from us"
+  note="24 respondents. Half preferred every few months; a fifth wanted monthly."
+  items={[
+    { label: 'Every few months', n: 12, of: 24 },
+    { label: 'Monthly', n: 5, of: 24 },
+    { label: 'Once or twice a year', n: 4, of: 24 },
+    { label: 'Only for notable news', n: 3, of: 24 },
+  ]}
+/>
+
+<Bars
+  title="What makes a thank-you and a community feel real"
+  note="14 respondents answered these questions."
+  items={[
+    { label: 'A personal email from a named staff member feels genuine', n: 10, of: 14 },
+    { label: 'Seeing what supporters achieved together builds belonging', n: 11, of: 14 },
+  ]}
+/>
+
+### Looking outward
+
+We benchmarked 13 giving programs to learn what CFSGE could borrow, and compared the
+donor-management platforms it could realistically use.
+
+<Benchmarks
+  items={[
+    {
+      name: 'Children’s Aid Foundation of Canada',
+      lesson: 'Explain the impact',
+      detail: 'Shows who, why and how a gift helps.',
+    },
+    {
+      name: 'Brant Community Foundation',
+      lesson: 'Give control up front',
+      detail: 'Tells donors how to change, pause or cancel before they commit.',
+    },
+    {
+      name: 'BIGS',
+      lesson: 'Build belonging',
+      detail: 'Gathers supporters around a shared commitment.',
+    },
+    {
+      name: 'Kiva',
+      lesson: 'Keep updates short',
+      detail: 'Donors value short, specific updates over polished newsletters.',
+    },
+  ]}
+  platforms={['Zeffy', 'Yapla', 'DonorSnap', 'Keela', 'CanadaHelps tools']}
+  note="Every platform could send a thank-you. None of them solved where the useful impact stories come from. That gap became the centre of our design."
+/>
+
+<Board
+  src="/cases/cfsge/boards/concept-evolution.webp"
+  pdf="/cases/cfsge/docs/concept-evolution.pdf"
+  title="Concept evolution board"
+  alt="The team’s concept evolution board: how the Bear Friends concept changed from the first sketches through each round of testing, with client feedback and the changes made after each round."
+  caption="Our concept evolution board: how the idea changed from first sketches to the tested prototypes, round by round. Open it to zoom in. Participants’ names are replaced with their roles."
+/>
+
+<Section
+  id="insights"
+  number="04"
+  label="What we learned"
+  title="Seven findings we could trust, and four insights"
+/>
+
+Before calling anything a finding, we checked that it showed up in more than one kind of evidence.
+This is how the methods agreed:
+
+<EvidenceMatrix
+  methods={['Interviews', 'Shadowing', 'Survey', 'Safari', 'Benchmarks', 'Testing']}
+  rows={[
+    {
+      finding: 'The director’s time is the real bottleneck',
+      how: '“If I’m not at my desk, things don’t happen,” then 84–99 hours a year, timed.',
+      by: ['Interviews', 'Shadowing'],
+    },
+    {
+      finding: 'Donors want real stories and clear spending',
+      how: 'Raised by every donor interviewed; 75% and 75% in the survey; Kiva’s specific updates; donors in testing wanted the story inside the email.',
+      by: ['Interviews', 'Survey', 'Benchmarks', 'Testing'],
+    },
+    {
+      finding: 'Stories rarely reach the Foundation',
+      how: '4 of 65 workers replied; a worker said timing, not willingness, is the barrier; chatbot tests confirmed it.',
+      by: ['Interviews', 'Shadowing', 'Testing'],
+    },
+    {
+      finding: 'Donors want control over how often they hear from us',
+      how: 'Half preferred every few months; Brant explains changes up front; both first test donors asked for frequency choices.',
+      by: ['Interviews', 'Survey', 'Benchmarks', 'Testing'],
+    },
+    {
+      finding: 'The moment after giving is empty',
+      how: 'A 5-second redirect and a generic email; “a payment option is not an experience”; others welcome and show impact.',
+      by: ['Interviews', 'Safari', 'Benchmarks'],
+    },
+    {
+      finding: 'Consent has to be explicit',
+      how: 'The director didn’t want stories “used for money”; workers caught that our flow assumed permission.',
+      by: ['Interviews', 'Testing'],
+    },
+    {
+      finding: 'Fewer platforms, simpler upkeep',
+      how: 'IT asked for fewer moving parts; the platform comparison showed new tools add cost without solving stories.',
+      by: ['Interviews', 'Benchmarks'],
+    },
+  ]}
+/>
+
+From that evidence, we wrote one insight for each group:
+
+<Insights
+  items={[
+    {
+      who: 'Director',
+      title: 'Remove work before adding any.',
+      evidence:
+        'Everything runs through the director. Thank-yous depend on her noticing each gift, and repetitive email assembly crowds out the conversations that actually turn people into donors.',
+      soWhat: 'Cut repeated email assembly and coordination first, within a small budget.',
+    },
+    {
+      who: 'Workers and staff',
+      title: 'Stories exist. Time and a safe channel don’t.',
+      evidence:
+        'Workers see real moments of change every week, but families come first and crises interrupt planned paperwork. There was no channel for stories to be shared and passed up to donors.',
+      soWhat: 'Contributions must fit around their schedules and the tools they already use.',
+    },
+    {
+      who: 'IT',
+      title: 'Fewer platforms, fewer moving parts.',
+      evidence:
+        'The agency already runs Microsoft Forms, Teams, SharePoint and Power Automate. Integrating with CanadaHelps likely means exporting a CSV, and family data has to stay inside the agency.',
+      soWhat: 'Use existing tools and minimize integrations.',
+    },
+    {
+      who: 'Donors',
+      title: 'Recognize the person, and prove the impact.',
+      evidence:
+        'Donors want their name right, a real story, and a plain account of where money goes. Expensive-looking promotion makes them trust a charity less.',
+      soWhat: 'Combine personal recognition with credible evidence of impact.',
+    },
+  ]}
+/>
+
+Some needs pulled against each other, and we chose to design for the trade-off instead of picking a side:
+
+<Tensions
+  items={[
+    {
+      a: 'Automate',
+      b: 'authentic',
+      note: 'Relief from repetitive work, without stories that sound made up.',
+    },
+    {
+      a: 'Impact',
+      b: 'privacy',
+      note: 'Donors want real detail; families need protection and a choice.',
+    },
+    {
+      a: 'Recognition',
+      b: 'capacity',
+      note: 'Every donor should feel seen, with the director doing the work.',
+    },
+    {
+      a: 'One message',
+      b: 'many donors',
+      note: 'Some want stories, some want numbers, most want fewer emails.',
+    },
+  ]}
+/>
+
+We also checked our own assumptions against the evidence, so we wouldn’t build on a hunch:
+
+<Assumptions
+  items={[
+    {
+      claim: 'The director does a lot of repetitive manual work',
+      verdict: 'supported',
+      note: 'Confirmed and timed during shadowing.',
+    },
+    {
+      claim: 'Showing impact encourages continued support',
+      verdict: 'supported',
+      note: 'Raised by every donor we interviewed; 75% of survey respondents want stories.',
+    },
+    {
+      claim: 'Every donor wants personal contact',
+      verdict: 'not supported',
+      note: 'Some donors “don’t want to be bothered.” Preferences differ.',
+    },
+    {
+      claim: 'One-to-one communication with every donor is realistic',
+      verdict: 'not supported',
+      note: 'Not with one director and hundreds of donors a month.',
+    },
+    {
+      claim: 'Real stories can be shared while protecting privacy',
+      verdict: 'partly',
+      note: 'Possible with consent and review. Removing names alone is not enough.',
+    },
+    {
+      claim: 'Donors skip monthly giving because they don’t see why it matters',
+      verdict: 'untested',
+      note: 'Plausible, but nothing we collected proves it. We didn’t design as if it did.',
+    },
+  ]}
+/>
+
+<Section
+  id="ideas"
+  number="05"
+  label="Ideas"
+  title="Three concepts, and the one the evidence pointed to"
+/>
+
+We sketched toward the insights, and developed three concepts in enough detail to put in
+front of the client, our classmates and our professor.
+
+<Concepts
+  items={[
+    {
+      name: 'Bear Friends Desk',
+      idea: 'One workspace where social workers share stories, the Foundation reviews them, and routine donor messages go out with a person’s touch.',
+      img: '/cases/cfsge/concept-desk-sketch.webp',
+      alt: 'Wireframe sketch of the Bear Friends Desk dashboard with new Friends, milestones, stories to review, and a story collection form.',
+      verdict: 'Answered the root cause: the story supply and the manual work.',
+      chosen: true,
+    },
+    {
+      name: 'The Bear’s Year',
+      idea: 'A digital annual storybook in four seasons. Each season pairs one story, one verified number and one illustrated object.',
+      img: '/cases/cfsge/concept-bears-year.webp',
+      alt: 'Concept sketch of The Bear’s Year storybook website on a laptop, with Fall, Winter, Spring and Summer chapters.',
+      verdict: 'Lovely for donors, but it needed the same story supply the Desk creates.',
+    },
+    {
+      name: 'The Comfort Kit',
+      idea: 'An optional drawing card that travels with the Comfort Bears children already receive, feeding a Thank-You Wall.',
+      img: '/cases/cfsge/concept-comfort-kit.webp',
+      alt: 'Concept sketch of a printed drawing card for children, a staff-only back side, and a Thank-You Wall of anonymous drawings.',
+      verdict: 'Kept as a future workshop idea; consent with children needs more care.',
+    },
+  ]}
+/>
+
+The feedback was direct, and it made the concept stronger. Classmates asked what made this different
+from Mailchimp or a donor CRM, whether it would quietly shift work onto social workers, how consent
+would actually work, what it would cost and who would maintain it. Reviewers also pushed us to
+broaden the research, since donors we met through the director might not represent everyone. We
+answered each question in the next phase: interviews and tests with social workers, tests with
+donors outside her circle, a real cost estimate, and a conversation with IT about maintenance.
+
+<Callout label="Why a bear">
+  The agency already gives children Comfort Bears, through a partnership tied to Truth and
+  Reconciliation. The director responded warmly to a bear that says thank you, and donors and the
+  client later asked us to make the character more visible. We named the tools Bear Friends, and
+  recommended that any use of the Good Mind Bear itself be co-designed with the agency’s Indigenous
+  team.
+</Callout>
+
+<Section id="solution" number="06" label="The solution" title="Two tools, one journey" />
+
+Bear Friends connects the people who witness impact with the people who fund it, without asking
+anyone to do more than a few minutes of work, and without a family’s identity ever leaving the
+agency.
+
+<ServiceFlow
+  steps={[
+    {
+      who: 'Social worker',
+      what: 'Shares a short story in Teams, by text or voice',
+      tool: 'Bear Friends Stories (Teams chatbot)',
+      lane: 'worker',
+    },
+    {
+      who: 'System',
+      what: 'Story lands in a private review list',
+      tool: 'SharePoint + Power Automate',
+      lane: 'system',
+    },
+    {
+      who: 'Foundation',
+      what: 'Reviews it, checks consent, approves uses',
+      tool: 'Bear Friends Desk',
+      lane: 'foundation',
+    },
+    {
+      who: 'System',
+      what: 'Approved story joins a tagged library',
+      tool: 'SharePoint library',
+      lane: 'system',
+    },
+    {
+      who: 'Foundation',
+      what: 'Imports donors and picks a template',
+      tool: 'CanadaHelps CSV → Desk',
+      lane: 'foundation',
+    },
+    {
+      who: 'Foundation',
+      what: 'Previews, personalizes and approves',
+      tool: 'Bear Friends Desk',
+      lane: 'foundation',
+    },
+    {
+      who: 'Donor',
+      what: 'Receives a story, at the frequency they chose',
+      tool: 'Approved email service',
+      lane: 'donor',
+    },
+  ]}
+/>
+
+<FigureRow
+  items={[
+    {
+      src: '/cases/cfsge/solution-chatbot-v2.webp',
+      alt: 'The two tools together: the Bear Friends Desk dashboard in a browser, with the Bear Friends Stories chatbot open in Microsoft Teams on a phone in front, asking which program the story is from, what happened and what changed.',
+      label:
+        'Bear Friends Stories: a social worker shares a story in about two minutes, by text or voice, in Teams',
+    },
+    {
+      src: '/cases/cfsge/solution-desk-v2.webp',
+      alt: 'The Bear Friends Desk dashboard: stories waiting for review, sent emails, approved stories, drafts and a weekly workflow summary.',
+      label:
+        'Bear Friends Desk: review stories and permitted uses, find approved content, assemble donor emails',
+    },
+  ]}
+  caption="Both tools are live prototypes; links are at the top of this page. Prompts in the chatbot ask what happened and what changed, so stories describe impact, not just activity. The user’s name is removed from the Desk."
+/>
+
+<Section
+  id="testing"
+  number="07"
+  label="Testing and iteration"
+  title="Four rounds of testing made it clearer and more practical"
+/>
+
+We tested with the three groups who would live with the system: the Foundation (on the Desk),
+social workers (on the chatbot) and donors (on the emails they would receive). Classmates from two
+other studio teams also tested the Desk as fresh eyes. Every round ended with a list of changes.
+
+### The Desk, with the person who would run it
+
+A CFSGE manager completed eight realistic tasks on the mid-fidelity Desk while thinking aloud. After
+each task she rated how easy it was on a 7-point scale. The average was **6.7 out of 7**, and her
+reaction told us we were on the right track.
+
+<TaskResults
+  title="Mid-fidelity Desk test: ease of each task (1 = very difficult, 7 = very easy)"
+  items={[
+    {
+      task: 'Find and judge an incoming story',
+      score: 6,
+      note: 'Would approve it, but pre-ticked privacy boxes left her unsure of her role.',
+    },
+    {
+      task: 'Enter a story a worker told her about',
+      score: 7,
+      note: 'Wanted to keep “Add story”; suggested renaming the worker link.',
+    },
+    {
+      task: 'Approve a story, then reuse it',
+      score: 6,
+      note: 'Unclear what was asked at first; found “Use story” and email creation.',
+    },
+    {
+      task: 'Pick a template for a one-year supporter',
+      score: 7,
+      note: 'Went straight to Templates.',
+    },
+    {
+      task: 'Prepare the milestone email for a date',
+      score: 7,
+      note: 'Said the last button should simply say “sent.”',
+    },
+    {
+      task: 'Review a welcome email',
+      score: 7,
+      note: 'Found it in Drafts and said she would just send it.',
+    },
+    {
+      task: 'Find guidance on a child’s drawing',
+      note: 'The follow-up button didn’t open the story, and the image couldn’t be enlarged.',
+    },
+    {
+      task: 'Look at the privacy guidelines',
+      note: 'Opened the checklist and asked for a read-only bullet list instead.',
+    },
+  ]}
+/>
+
+<PullQuote
+  quote="It will speed up the process and make sure that we’re doing it right away and not waiting."
+  who="CFSGE manager, after testing the Desk"
+/>
+
+<Changes
+  round="Round: the Desk (mid-fidelity)"
+  who="CFSGE manager · 8 tasks · think-aloud"
+  items={[
+    {
+      heard:
+        'Pre-ticked privacy boxes: “I wouldn’t know if I was supposed to do that or if all of it is done.”',
+      changed:
+        'Privacy checks now show what the worker verified, and the media permission says the worker confirmed it with the family.',
+    },
+    {
+      heard: 'Too many layers at the send step: “I don’t know that you need these two buttons.”',
+      changed: 'Removed “Save draft” from the send step; it’s now send, or continue later.',
+    },
+    {
+      heard: 'Review & Decisions overlapped with Story Submissions.',
+      changed:
+        'Separated submissions, decisions and the approved library, all under Story Manager.',
+    },
+    {
+      heard:
+        'The privacy checklist read like a to-do: “Not something that somebody has to actually do.”',
+      changed: 'Turned it into a read-only reference, in the Desk and in the chatbot.',
+    },
+    {
+      heard: 'Approved stories could be edited by accident.',
+      changed: 'Approved stories are locked; “Edit” became “Review.”',
+    },
+  ]}
+/>
+
+### The chatbot, with social workers
+
+Three social workers and an agency supervisor tried to share a story between appointments, fix a
+draft that named a school, and share a professional reflection without inventing a family outcome.
+Their feedback was about respect, for their time and for families.
+
+<Changes
+  round="Round: the Teams chatbot"
+  who="3 social workers + 1 supervisor · 3 tasks"
+  items={[
+    {
+      heard:
+        'Stories need capturing while they’re fresh: during visits, right after, or between appointments.',
+      changed:
+        'Kept it short, in the Teams app on their phones: a program, what happened, what changed, an optional photo.',
+    },
+    {
+      heard:
+        'Our design assumed submitted stories already had permission. Workers said consent should be explicit.',
+      changed:
+        'Added a clear consent step covering text, images and permitted uses, with guidance when permission is uncertain.',
+    },
+    {
+      heard: 'Typing takes time; voice-to-text was suggested.',
+      changed: 'Added a voice option alongside text.',
+    },
+    {
+      heard: 'Workers want to know whether a story was reviewed or shared.',
+      changed:
+        'Logged for the pilot: a confirmation and status updates when a story is reviewed or used.',
+    },
+    {
+      heard:
+        'The program list was missing everyday work, like Season of Sharing and grocery vouchers.',
+      changed:
+        'Logged for the pilot: validate the program list with staff and add the missing options.',
+    },
+  ]}
+/>
+
+<FigureRow
+  items={[
+    {
+      src: '/cases/cfsge/iter-story-contribution-v2.webp',
+      alt: 'Chatbot screens: share a story with program, what happened and what changed fields, voice input and a permission-to-share confirmation.',
+      label: 'Story contribution: text or voice, privacy checks from start to finish',
+    },
+    {
+      src: '/cases/cfsge/iter-review-permissions-v2.webp',
+      alt: 'Desk review screen showing a submitted story with a child’s hand-painting and a Privacy and use panel listing confirmed permissions and approved uses.',
+      label: 'Story review: clarification needs and approved uses, visible at a glance',
+    },
+  ]}
+/>
+
+### The emails, with donors
+
+Six people read three emails as if they were real: a welcome, a one-year milestone and a monthly
+note. They included a current CFSGE monthly donor, people who give to other charities, and a
+non-donor with low literacy, because a donor email should work for everyone.
+
+<Numbers
+  wide={false}
+  items={[
+    {
+      value: '5/5',
+      label: 'Clarity of the welcome and milestone emails, from the first two donors',
+    },
+    {
+      value: '5/5 vs 3/5',
+      label:
+        'The same monthly note, read as an impact story by one donor and a dinner invitation by another',
+    },
+  ]}
+/>
+
+That split was the most useful finding of the round. A message that mixed an impact story with an
+event invitation meant two different things to two people.
+
+<Changes
+  round="Round: donor emails"
+  who="6 readers · welcome, milestone and monthly emails"
+  items={[
+    {
+      heard: 'The monthly note read as a story to one donor and an invitation to another.',
+      changed:
+        'Gave every email one clear purpose, and kept event messages apart from impact updates.',
+    },
+    {
+      heard: 'Donors want different things: some stories, some numbers.',
+      changed:
+        'Added story-led, data-led, and story-with-volunteer-action versions of the monthly note.',
+    },
+    {
+      heard:
+        'Both first donors wanted to choose how often they hear from us, and their preferences differed.',
+      changed: 'Added separate frequency preferences for impact updates and event messages.',
+    },
+    {
+      heard: 'Credibility needs real detail; one reader rejected AI images for real activities.',
+      changed:
+        'Logged for the pilot: real, consented imagery and approved quotes, with anything illustrative labelled.',
+    },
+    {
+      heard: 'Donors and the client wanted more of the bear.',
+      changed:
+        'Added a Bear Friend sticker to the sign-off and personalized animated headings, both set by email topic.',
+    },
+  ]}
+/>
+
+<FigureRow
+  items={[
+    {
+      src: '/cases/cfsge/iter-email-creation-v2.webp',
+      alt: 'Create Donor Email screen with a template picker showing story-led, data-led and story-and-volunteer versions of the monthly note, and a live email preview.',
+      label: 'Email creation: story-first and data-led options, live preview',
+    },
+    {
+      src: '/cases/cfsge/iter-donor-control-v2.webp',
+      alt: 'Donor preferences screen with separate choices for impact update frequency and event messages, plus an optional rating of how meaningful a story was.',
+      label: 'Donor control: separate preferences, optional story feedback',
+    },
+    {
+      src: '/cases/cfsge/iter-narrated-stories-v2.webp',
+      alt: 'End of a donor email: the approved story, a link to listen to narrated impact stories on the Foundation’s YouTube channel, and a Bear Friend sticker beside the sign-off.',
+      label: 'Listen instead: narrated stories on the Foundation’s channel',
+    },
+  ]}
+/>
+
+### High fidelity, and fresh eyes
+
+Two other studio teams tested the Desk without our context. Their most important catch was a label:
+“Create Communication” didn’t tell anyone it makes donor emails. It became **Create Donor Email**,
+and sent emails got a preview.
+
+The final round, with the CFSGE manager on the high-fidelity Desk, went well where it mattered for
+the long term. She found the skippable tour useful for new staff and described the Desk as “well
+laid out… easy to use… quick.” She also felt it would help whoever holds the role next, because it
+“keeps it all in one place.” Two tasks were hard: deciding on a story whose permissions looked
+confirmed but still needed clarification, and finding an approved story from the email flow. Both
+went on the list of next fixes, along with keeping permission to submit a recording separate from
+permission to publish it.
+
+<Figure
+  src="/cases/cfsge/sitemap-evolution.webp"
+  alt="Three versions of the Bear Friends Desk sitemap side by side: before usability testing, after the first test, and after the second iteration, showing sections being separated and simplified."
+  caption="The Desk’s structure across three rounds: before testing, after the first test, and after the second iteration. Scroll sideways to follow it."
+  wide
+  scroll
+  width={4200}
+  height={593}
+/>
+
+<Section
+  id="handover"
+  number="08"
+  label="Handover"
+  title="Feasibility starts with what the Foundation already has"
+/>
+
+A beautiful prototype the agency can’t run is a gift nobody can open. So I worked through the build
+with IT’s guidance: fewer platforms, simpler maintenance, and family data that never leaves the
+agency.
+
+<DataTable
+  caption="Every part of the service maps to a tool the agency already uses"
+  head={['Job', 'Proposed tool']}
+  rows={[
+    ['Story intake', 'Microsoft Teams chatbot'],
+    ['Private submissions and media', 'SharePoint + Power Automate'],
+    ['Approved content', 'Tagged SharePoint list and library'],
+    ['Donor information', 'CanadaHelps CSV upload'],
+    ['Email preparation and review', 'Bear Friends Desk'],
+    ['Delivery', 'An approved email service'],
+  ]}
+/>
+
+<DataTable
+  caption="What it would take to build: about 126 hours at $47/hour (Ontario engineer mean wage)"
+  head={['Work', 'Hours', 'Cost']}
+  rows={[
+    ['Chatbot, built in the agency’s Microsoft environment', '32', '$1,504'],
+    ['Chatbot back end: SharePoint storage and agency database', '22', '$1,034'],
+    ['Desk back end: agency database, email sending, hosting', '40', '$1,880'],
+    ['Desk API integration into the front end', '24', '$1,128'],
+    ['Quality assurance before production', '8', '$376'],
+  ]}
+  foot={['Total, outsourced', '126', 'about $6,000']}
+/>
+
+Built by internal IT instead, the cost is about 126 staff hours plus **$35 a month** for AI
+assistance, well under the kind of recurring bill the director told us the Board wouldn’t approve.
+
+### The value is capacity, not features
+
+We re-ran the director’s workflow against the prototype and turned observed times into planning
+estimates. These are projections from testing, not measured results in production.
+
+<Numbers
+  items={[
+    {
+      value: '~1 min 39 s',
+      label: 'To prepare a batch of emails, instead of 2–3 minutes per donor',
+    },
+    { value: '150 → 10 min', label: 'Monthly template work: from building 12 to adapting 12' },
+    { value: '2–4 min', label: 'For a social worker to share a story' },
+    {
+      value: '~30–40 h',
+      label: 'Saved each year, after allowing 85 min a month to review 20 stories',
+    },
+  ]}
+/>
+
+### What we handed over
+
+On December 7 we presented the final work to the Foundation: both working prototypes, the tool
+mapping, the budget options, and a plan for what comes next. The work now goes to the Foundation’s
+Board to decide.
+
+<NextSteps
+  items={[
+    {
+      icon: 'check',
+      title: 'Test the complete workflow',
+      text: 'With realistic story volume: text, voice, media, permissions and follow-ups.',
+    },
+    {
+      icon: 'database',
+      title: 'Connect the databases',
+      text: 'Private submissions, approved stories with their permitted uses, donor data and email records.',
+    },
+    {
+      icon: 'chart',
+      title: 'Measure what matters',
+      text: 'Review backlog, the director’s workload, retrieval and editing time, permission accuracy.',
+    },
+    {
+      icon: 'heart',
+      title: 'Support the people who create the stories',
+      text: 'A staff workshop to practise with the chatbot, and optional children and family art workshops, shared only with permission.',
+    },
+  ]}
+/>
+
+<Section id="reflection" number="09" label="Reflection" title="What I’m taking with me" />
+
+The honest outcome: we didn’t ship a product. We handed a small, overstretched organization a
+tested design and a realistic plan to build it. The savings are estimates, and the true test, more
+Friends who stay, comes after a pilot. What I can stand behind is the reasoning: every decision
+traces back to something a person showed or told us.
+
+<Lessons
+  items={[
+    {
+      title: 'Remove work before adding any',
+      text: 'The best donor experience improvement was in the director’s day, not on the donation page. Reframing the problem early saved us from polishing the wrong screen.',
+    },
+    {
+      title: 'Consent can’t be assumed',
+      text: 'Our first chatbot quietly assumed every submitted story had permission. Social workers caught it. Designing with people who carry the risk matters most.',
+    },
+    {
+      title: 'Design for the next person in the role',
+      text: 'Reviewers asked whether the Desk would help a new director, and the client asked for a clear starting point for untrained staff. That gave us the tour and in-product guidance she later valued for handover.',
+    },
+    {
+      title: 'Estimates are not results',
+      text: 'I kept projected savings labelled as projections. Next time I’d push for a small pilot with real, consented stories sooner, so the numbers come from use, not tests.',
+    },
+  ]}
+/>
+
+**What I’d do differently.** I would recruit donors beyond the director’s own circle from the
+start, rather than after feedback pointed it out, and test the high-fidelity Desk with a real,
+consented story and less moderator help, so the results reflect independent use.
+
+_Thank you to the CFSGE Foundation, the agency’s IT and frontline staff, and every donor who gave us
+their time, and to my teammates in Team Fusion55._

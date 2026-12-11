@@ -72,3 +72,11 @@
 .radar-shape {
   animation: radar-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
+
+/* Case-study body: text keeps a comfortable reading width; blocks marked .wide span the page. */
+.case-body > * {
+  max-width: 48rem;
+}
+.case-body > .wide {
+  max-width: none;
+}

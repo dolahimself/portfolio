@@ -1,0 +1,1178 @@
+---
+title: 'Brantforward: making it easy to report a safety problem downtown'
+slug: brant-forward
+company: Workforce Planning Board of Grand Erie
+summary: Brantford residents and students see unsafe spots downtown but don’t know how to report them, or whether anyone already has. We researched how people think about safety and designed a reporting app that checks the map first, reports in three steps and shows what happens next.
+outcome: A tested mobile app and admin dashboard handed to the client, with an IT estimate of 6–8 weeks for 2–3 developers to build. 90% of the people we surveyed said they would use it.
+role: UX Researcher & Designer
+team: Five MSc UX Design students (Group 6, BrantPixel), working with the Workforce Planning Board of Grand Erie, residents, students and an IT expert
+timeline: Oct – Dec 2025
+methodsLabel: Research methods
+methodGroups:
+  - {
+      label: 'Discover',
+      icon: search,
+      methods: [Client kickoff, Secondary research, Competitive analysis],
+    }
+  - {
+      label: 'Listen and measure',
+      icon: users,
+      methods: [Semi-structured interviews, Field observation, Online survey],
+    }
+  - {
+      label: 'Make sense',
+      icon: layers,
+      methods: [Interview coding, Personas, Information architecture],
+    }
+  - {
+      label: 'Test',
+      icon: check,
+      methods:
+        [Think-aloud usability testing, Task metrics, Heuristic evaluation, Expert interview],
+    }
+methods:
+  [
+    Client kickoff,
+    Secondary research,
+    Competitive analysis,
+    Semi-structured interviews,
+    Field observation,
+    Online survey,
+    Interview coding,
+    Personas,
+    Information architecture,
+    Think-aloud usability testing,
+    Task metrics,
+    Heuristic evaluation,
+    Expert interview,
+    Prototyping,
+  ]
+tracks: [research, design]
+order: 0.5
+kind: Client project
+platforms: [iOS, Android, Web dashboard]
+status: Handed over to the client
+cover: /cases/brant-forward/cover.webp
+tint: '#e8f0ff'
+video:
+  src: /cases/brant-forward/summary.mp4
+  poster: /cases/brant-forward/video-poster.webp
+  title: The whole project in 90 seconds, from the problem to what we handed over.
+  duration: '1:30'
+links:
+  - {
+      label: 'Try the mobile prototype',
+      href: 'https://www.figma.com/proto/RfylQ56KcejeF7nyozmzgu/MOCKUP?page-id=163%3A1744&node-id=163-2439&scaling=contain',
+    }
+  - {
+      label: 'Try the admin dashboard',
+      href: 'https://www.figma.com/proto/mNBWEo7XbtPjUaGd3X11Z1/Brantforward-Dashboard?node-id=0-61&starting-point-node-id=0%3A61&scaling=contain',
+    }
+teamNote: 'This project was carried out by a team of five MSc UX Design students (Group 6, BrantPixel) at Wilfrid Laurier University. Below is the part I owned.'
+owned:
+  - {
+      value: 'Research',
+      label: 'Led user interviews, organized survey data and coded interview transcripts',
+    }
+  - {
+      value: 'Usability testing',
+      label: 'Moderated think-aloud tests and the heuristic evaluation',
+    }
+  - {
+      value: 'Prototype design',
+      label: 'Screens from low to high fidelity, changed after every round',
+    }
+  - { value: 'Creative direction', label: 'The visual story of our pitches and final presentation' }
+resultsLabel: Research at a glance
+results:
+  - { value: '7', label: 'Interview participants' }
+  - { value: '18+', label: 'Survey responses' }
+  - { value: '7', label: 'Usability test participants' }
+  - { value: '6', label: 'Reporting products benchmarked' }
+---
+
+import {
+  Assumptions,
+  Benchmarks,
+  Board,
+  Brief,
+  Callout,
+  Changes,
+  Concepts,
+  Constraints,
+  Contents,
+  DataTable,
+  EvidenceMatrix,
+  Figure,
+  FigureRow,
+  Hmw,
+  Insights,
+  KeyInsight,
+  Lessons,
+  MethodMix,
+  NextSteps,
+  Numbers,
+  PullQuote,
+  QuoteWall,
+  ResearchTimeline,
+  Section,
+  ServiceFlow,
+  Tensions,
+  Tldr,
+  Bars,
+} from '../../components/case/CaseBlocks'
+
+<Tldr
+  items={[
+    {
+      label: 'The problem',
+      text: 'People in downtown Brantford notice broken lights, blocked sidewalks and unsafe corners, but don’t know where to report them or whether anyone already has.',
+    },
+    {
+      label: 'What we found',
+      text: 'People want to help. They give up because reporting feels slow, they never hear back, and they worry about being tracked.',
+    },
+    {
+      label: 'What we made',
+      text: 'A non-emergency reporting app: check the live map, report in three steps, follow the status. Plus a dashboard for city staff.',
+    },
+    {
+      label: 'What changed',
+      text: 'Seven rounds of feedback turned a one-feature mockup into a tested design. Next comes a pilot with the city.',
+    },
+  ]}
+/>
+
+<Contents
+  items={[
+    { id: 'context', label: 'Context' },
+    { id: 'problem', label: 'The real problem' },
+    { id: 'research', label: 'Mixed-methods research' },
+    { id: 'timeline', label: 'Research timeline' },
+    { id: 'insights', label: 'What we learned' },
+    { id: 'ideas', label: 'Ideas' },
+    { id: 'solution', label: 'The solution' },
+    { id: 'testing', label: 'Testing and iteration' },
+    { id: 'handover', label: 'Handover' },
+    { id: 'reflection', label: 'Reflection' },
+  ]}
+/>
+
+<Section
+  id="context"
+  number="01"
+  label="Context"
+  title="Imagine walking home through downtown Brantford at night"
+/>
+
+Downtown Brantford is home to long-time residents, local businesses and the Wilfrid Laurier
+University campus, which is woven right into the city streets. The **Workforce Planning Board of
+Grand Erie** asked our studio a broad question: what would a smarter, safer downtown look like for
+the people who live, study and work there?
+
+Most people walk past the same small problems every day: a streetlight that doesn’t work, a
+sidewalk blocked by construction, garbage piling up, a corner that feels unsafe after dark. They
+are not emergencies, so nobody calls 911. But they don’t get fixed either.
+
+<Board
+  src="/cases/brant-forward/timeline/field-observation.webp"
+  pdf="/cases/brant-forward/docs/field-observation.pdf"
+  title="Field observation: indoors versus outdoors"
+  alt="Two photos from our field observation: a warm, busy café indoors, and an empty, dimly lit downtown street at night."
+  caption="From our field observation: inside, downtown feels warm and busy. Outside at night, the same streets feel empty. Open it to zoom in."
+/>
+
+<Brief>
+  Design a smart and safe downtown Brantford experience for residents, students and visitors, using
+  technology the city can realistically adopt.
+</Brief>
+
+<Constraints
+  title="The constraints we were given, and kept"
+  items={[
+    {
+      icon: 'shield',
+      title: 'Not for emergencies',
+      text: 'Crimes, accidents and medical crises belong to 911 and trained responders. We designed for prevention.',
+    },
+    {
+      icon: 'users',
+      title: 'Everyone downtown',
+      text: 'The client asked us to think about age, background, education and income, not just students.',
+    },
+    {
+      icon: 'heart',
+      title: 'Community before technology',
+      text: 'The campus and the people who live downtown, including those without homes, are part of the city. Harmony mattered more than gadgets.',
+    },
+    {
+      icon: 'coin',
+      title: 'A realistic budget',
+      text: 'Whatever we proposed had to be something a city could build and run without a big new team.',
+    },
+  ]}
+/>
+
+<Section
+  id="problem"
+  number="02"
+  label="The real problem"
+  title="The brief was about safety. The gap was the conversation with the city."
+/>
+
+We started with the city’s own picture of downtown and the apps other cities already use. The tools
+exist. Vancouver has Van311, Toronto has 311 Toronto, Thailand has Traffy Fondue. The question was
+why people in Brantford still didn’t report problems.
+
+Our first interviews gave us the answer in plain words. People weren’t indifferent. They didn’t know
+if a problem was already reported, they didn’t know where a report went, and they never heard what
+happened next. So reporting felt pointless.
+
+<PullQuote
+  quote="If I only see reports and no news about solutions, I would think the city is terrible."
+  who="University staff member, interview"
+/>
+
+So we reframed. A report is only the start of a conversation between a resident and the city. Our
+design had to make that conversation quick to start and easy to follow. We carried three challenges
+through the project:
+
+<Hmw
+  items={[
+    'let anyone report a non-emergency problem in seconds, without needing to know which department owns it?',
+    'show people what is already reported nearby, so they support a report instead of repeating it?',
+    'close the loop, so people see their report move from submitted to fixed, while staying in control of their privacy?',
+  ]}
+/>
+
+<Section
+  id="research"
+  number="03"
+  label="Mixed-methods research"
+  title="We designed around the people who walk these streets every day"
+/>
+
+A downtown is a mix of people with very different days, and no single method could see all of
+them. Interviews told us **why** people do or don’t report. The survey told us **how many** felt
+the same way. Field observation showed us **what downtown feels like** at different times. Desk
+research told us **what already works** elsewhere. Then testing told us whether our design actually
+worked for real people.
+
+<MethodMix
+  groups={[
+    {
+      kind: 'Qualitative',
+      question: 'Why do people act the way they do?',
+      methods: [
+        { name: 'Semi-structured interviews', count: '7 participants' },
+        { name: 'Field observation, day and night', count: 'Downtown + campus' },
+        { name: 'Think-aloud usability testing', count: '7 participants' },
+        { name: 'Feedback from the client, judges and peers', count: '3 pitches' },
+      ],
+    },
+    {
+      kind: 'Quantitative',
+      question: 'How much, and how many?',
+      methods: [
+        { name: 'Online survey of residents and students', count: '18+ responses' },
+        { name: 'Task completion and efficiency scores', count: '4 tasks' },
+        { name: 'Time on task during testing', count: '4–15 min sessions' },
+      ],
+    },
+    {
+      kind: 'Desk and expert review',
+      question: 'What already exists, and what’s possible?',
+      methods: [
+        { name: 'Secondary research: smart city case studies', count: '3 cities' },
+        { name: 'Competitive analysis', count: '6 products' },
+        { name: 'Heuristic evaluation (Nielsen’s 10)', count: '5 feature areas' },
+        { name: 'Interview with an IT expert', count: '1' },
+      ],
+    },
+  ]}
+  why="Triangulating mattered most where the stakes were highest: the wish to see what happens after a report came up in interviews, then in 61% of survey answers, then again when testers asked to see resolved cases."
+/>
+
+<h3 id="timeline">The research, step by step</h3>
+
+Here is every research activity in order: when it happened, how we ran it, what we got from it, and
+how it shaped the next step.
+
+<ResearchTimeline
+  note="Dates follow our research plan, from kick-off on October 10 to the final pitch in early December. Artifacts are our actual boards and decks; teammates’ names are removed."
+  phases={[
+    {
+      label: 'Discover',
+      dates: 'Oct 10 – Oct 16',
+      milestone: 'Client meeting · research plan and team roles',
+      stages: [
+        {
+          method: 'Client kickoff and research plan',
+          kind: 'Desk research',
+          how: 'We met the Workforce Planning Board, listened to what they hoped for, and wrote a research plan with methods, milestones, risks and team roles.',
+          artifact: {
+            src: '/cases/brant-forward/timeline/research-plan.webp',
+            pdf: '/cases/brant-forward/docs/research-plan.pdf',
+            alt: 'Research plan deck: introduction, team structure, six weekly milestones, research methods and a risk assessment.',
+            caption: 'Our research plan: milestones, methods and risks.',
+          },
+          stats: [
+            { value: '6', label: 'weekly milestones' },
+            { value: '4', label: 'research methods planned' },
+          ],
+          got: [
+            'The client asked us to consider budget and who actually lives downtown: age, ethnicity, education.',
+            'The campus and people without homes are fixed parts of downtown. A smart city needs harmony, not just technology.',
+            'Risks to plan for: a short timeline for recruiting, and not knowing yet if the answer would be digital.',
+          ],
+          next: 'Desk research on how other cities handle non-emergency reports.',
+        },
+        {
+          method: 'Secondary research and ideation',
+          kind: 'Desk research',
+          how: 'We studied smart city case studies, defined the issues we would target, and ran an ideation session that produced three concepts to compare.',
+          artifact: {
+            src: '/cases/brant-forward/timeline/project-initiative.webp',
+            pdf: '/cases/brant-forward/docs/project-initiative.pdf',
+            more: [
+              { pdf: '/cases/brant-forward/docs/early-pitch.pdf', label: 'Open our first pitch' },
+            ],
+            alt: 'Project initiative board: team overview, client insights, risk management, research timeline, ideation session with three concepts, and a define table of targeted issues and goals.',
+            caption: 'Project initiative, ideation session and define board.',
+          },
+          stats: [
+            { value: '1.37M+', label: 'issues handled by Traffy Fondue' },
+            { value: '77%', label: 'of them resolved' },
+          ],
+          got: [
+            'Cities that let residents report problems, like Traffy Fondue and SeeClickFix, saw real gains in speed and trust.',
+            'Two issues to target: the safety of students and residents, and everyday maintenance like lighting and sidewalks.',
+            'Emergencies need 911 and legal protocols, so we focused on prevention.',
+          ],
+          next: 'Interviews, to hear how people in Brantford actually think about reporting.',
+        },
+      ],
+    },
+    {
+      label: 'Listen and measure',
+      dates: 'Oct 17 – Nov 6',
+      milestone: 'Interviews, field observation and survey',
+      stages: [
+        {
+          method: 'Semi-structured interviews',
+          kind: 'Qualitative',
+          how: 'Short interviews guided by a few open questions, with university staff, students and community workers. I led sessions and coded the transcripts into themes with the team.',
+          artifact: {
+            src: '/cases/brant-forward/timeline/research-synthesis.webp',
+            pdf: '/cases/brant-forward/docs/research-synthesis.pdf',
+            alt: 'Research board: secondary research on Van311, Traffy Fondue and Citizen, interview data, survey data, and what it means for design.',
+            caption: 'Interview and survey data, and what it means for design.',
+          },
+          stats: [{ value: '7', label: 'interview participants' }],
+          got: [
+            'People want to report quickly, with a photo and a short description.',
+            'They accept some tracking, but only if reporting leads to results.',
+            'They keep reporting only when they see real improvements.',
+          ],
+          next: 'Field observation, to see the places people described.',
+        },
+        {
+          method: 'Field observation',
+          kind: 'Qualitative',
+          how: 'We walked downtown Brantford and the campus by day and at night, with field notes and photos, comparing how the same places feel at different times.',
+          artifact: {
+            src: '/cases/brant-forward/timeline/field-observation.webp',
+            pdf: '/cases/brant-forward/docs/field-observation.pdf',
+            alt: 'Two photos from field observation: a busy café indoors and an empty, dim street at night.',
+            caption: 'Indoors versus outdoors: the same downtown, day and night.',
+          },
+          got: [
+            'Indoors feels warm and full of people. Outdoors at night, streets empty out and lighting is uneven.',
+            'Dim corners and poor maintenance came up again and again.',
+          ],
+          next: 'A survey, to check how many people shared these feelings.',
+        },
+        {
+          method: 'Online survey',
+          kind: 'Quantitative',
+          how: 'An online survey for people inside and outside Brantford about feeling safe, what worries them, and what a reporting app would need.',
+          artifact: {
+            src: '/cases/brant-forward/timeline/survey-interviews.webp',
+            pdf: '/cases/brant-forward/docs/survey-interviews.pdf',
+            alt: 'Pitch slides with survey data and interview quotes.',
+            caption: 'Survey data and interview quotes from our mid-term pitch.',
+          },
+          stats: [
+            { value: '40%', label: 'feel safe downtown at night' },
+            { value: '90%', label: 'would use the app' },
+            { value: '72%', label: 'want reports to go straight to the city' },
+          ],
+          got: [
+            '85% feel safe during the day, but only 40% at night.',
+            'Only 60% said they would actually report, even though 90% would use the app.',
+            'Top features: direct to the city (72%), photo or video (61%), status tracking (61%), confidentiality (56%).',
+          ],
+          next: 'Look at what other reporting apps get right and wrong.',
+        },
+      ],
+    },
+    {
+      label: 'Make sense and design',
+      dates: 'Oct 24 – Nov 13',
+      milestone: 'Personas, sitemap and first prototypes',
+      stages: [
+        {
+          method: 'Competitive analysis',
+          kind: 'Desk research',
+          how: 'We compared Brantforward’s idea against Van311, Traffy Fondue, Citizen, 311 Toronto, NYC 311 and the local Facebook groups people already use, on reporting steps, accessibility, the report loop, live maps, rewards and coverage.',
+          artifact: {
+            src: '/cases/brant-forward/timeline/competitive-analysis.webp',
+            pdf: '/cases/brant-forward/docs/competitive-analysis.pdf',
+            alt: 'Competitive analysis board comparing Brantforward with Van311, Traffy Fondue, Citizen, 311 Toronto, NYC 311 and Facebook groups, with app screenshots.',
+            caption: 'Six products compared, feature by feature.',
+          },
+          stats: [
+            { value: '6', label: 'products compared' },
+            { value: '13+', label: 'steps to report in 311 Toronto' },
+          ],
+          got: [
+            'Van311 works but has a 2.0 rating: clunky photo upload and a hard-to-use map.',
+            'Citizen shows the danger of fear-based alerts: panic, false reports and privacy worries.',
+            'None of them helped seniors or people with disabilities, and none closed the loop with proof of the fix.',
+          ],
+          next: 'Personas, to keep these different people in front of us.',
+        },
+        {
+          method: 'Personas and user needs',
+          kind: 'Mixed',
+          how: 'We turned interview patterns into three personas, each with goals, quotes, personality and pain points, and charted how often each need came up.',
+          artifact: {
+            src: '/cases/brant-forward/timeline/personas.webp',
+            pdf: '/cases/brant-forward/docs/personas.pdf',
+            alt: 'Three personas built from research, with goals, quotes, personality and key needs, and a chart of user needs.',
+            caption: 'Three personas and the needs chart behind them.',
+          },
+          got: [
+            'Accountability, privacy and accessibility were the three needs that kept coming back.',
+            'A simple flow, privacy controls and clear coverage each made up a fifth of the needs we heard.',
+          ],
+          next: 'A sitemap built around those needs.',
+        },
+        {
+          method: 'Information architecture and low-fidelity prototype',
+          kind: 'Design',
+          how: 'We sketched user flows, defined the sitemap with card sorting of the app’s core purpose, and built a first low-fidelity prototype in Figma for our pitch.',
+          artifact: {
+            src: '/cases/brant-forward/timeline/information-architecture.webp',
+            pdf: '/cases/brant-forward/docs/information-architecture.pdf',
+            alt: 'Sitemap: Homepage branching to Report, Community, History and Profile, with accessibility settings under Profile.',
+            caption: 'The sitemap: four tabs from the homepage.',
+          },
+          stats: [{ value: '4', label: 'tabs: Home, Community, History, Profile' }],
+          got: [
+            'Reporting starts from the homepage, next to the map, so checking comes before reporting.',
+            'Accessibility settings got their own place: dark mode, screen reader, voice and text size.',
+          ],
+          next: 'Put the prototype in front of real people.',
+        },
+      ],
+    },
+    {
+      label: 'Test and iterate',
+      dates: 'Nov 7 – Nov 20',
+      milestone: 'Usability testing and analysis',
+      stages: [
+        {
+          method: 'Moderated think-aloud usability testing',
+          kind: 'Mixed',
+          how: 'Sessions of 4 to 15 minutes at the downtown library, the student commons, local shops, a community organization and online. Participants made a report, added details, checked their history and explored the community screen while thinking aloud.',
+          artifact: {
+            src: '/cases/brant-forward/timeline/prototype-iterations.webp',
+            pdf: '/cases/brant-forward/docs/prototype-iterations.pdf',
+            alt: 'Prototype board: low-fidelity and mid-fidelity screens side by side, with the feedback table and the changes made.',
+            caption: 'Prototype versions with the feedback and changes from testing.',
+          },
+          stats: [
+            { value: '70–100%', label: 'task completion' },
+            { value: '55–95', label: 'efficiency score out of 100' },
+          ],
+          got: [
+            'Most people found reporting straightforward, but the first steps confused some.',
+            'Default text was too small, and some wanted to type an address instead of sharing location.',
+            '“Wait, what does upvote mean?” Plain language beat app jargon.',
+          ],
+          next: 'Eight changes right away, three bigger questions for more research.',
+        },
+        {
+          method: 'Heuristic evaluation',
+          kind: 'Expert review',
+          how: 'We checked each feature area (report, live map, community, comments and general) against Nielsen’s 10 usability heuristics, first on a whiteboard, then on a shared board.',
+          artifact: {
+            src: '/cases/brant-forward/timeline/heuristic-evaluation.webp',
+            pdf: '/cases/brant-forward/docs/heuristic-evaluation.pdf',
+            alt: 'Heuristic evaluation table: Nielsen’s 10 principles against five feature areas, with issues and screens linked.',
+            caption: 'Nielsen’s 10 heuristics against five feature areas.',
+          },
+          stats: [{ value: '10', label: 'heuristics × 5 feature areas' }],
+          got: [
+            'Visibility: confirm every action with clear feedback.',
+            'Error prevention: validate required fields and confirm before cancelling a report.',
+            'Flexibility: show reports for a location before someone submits a new one.',
+          ],
+          next: 'The high-fidelity design, and a feasibility check with an IT expert.',
+        },
+      ],
+    },
+    {
+      label: 'Validate and hand over',
+      dates: 'Nov 20 – early Dec',
+      milestone: 'Final pitch to the client and judges',
+      stages: [
+        {
+          method: 'IT expert interview and final pitch',
+          kind: 'Mixed',
+          how: 'We asked an IT expert what it would take to build and run the app and dashboard, then presented the final design to the client, judges and classmates.',
+          artifact: {
+            src: '/cases/brant-forward/timeline/final-pitch.webp',
+            pdf: '/cases/brant-forward/docs/final-pitch.pdf',
+            more: [
+              {
+                pdf: '/cases/brant-forward/docs/one-page-summary.pdf',
+                label: 'Open the one-page summary',
+              },
+            ],
+            alt: 'Final pitch deck: solution, homepage and report, community, history and feedback, additional features, iteration process and future plans.',
+            caption: 'Our final pitch deck.',
+          },
+          stats: [
+            { value: '2–3', label: 'developers to build it' },
+            { value: '6–8 wks', label: 'estimated build time' },
+          ],
+          got: [
+            'No extra resources needed beyond a small team, but data handling and privacy rules come first.',
+            'The client would need someone to handle data and work with city teams.',
+            'Judges asked: what about older adults or people without smartphones?',
+          ],
+          next: 'A plan for kiosks and text messaging, and a pilot with local authorities.',
+        },
+      ],
+    },
+  ]}
+/>
+
+### The details behind the timeline
+
+### What people told us
+
+We heard similar things from very different people. I’ve kept attributions to roles to protect the
+people who trusted us with their time.
+
+<QuoteWall
+  quotes={[
+    { quote: 'Just open the app, take a picture. Done.', who: 'Resident, interview' },
+    {
+      quote: 'I just need to quickly report, like with a picture and short description.',
+      who: 'Student, interview',
+    },
+    {
+      quote:
+        'I don’t like the big brother thing, but I accept it… I take a picture for six months, then they fix it.',
+      who: 'Resident, interview',
+    },
+    {
+      quote: 'I would like to see that there is accountability, right?',
+      who: 'University staff member',
+    },
+    {
+      quote:
+        'If you are able to extract something like how many problems were reported and how many have been addressed, at least I see there is accountability.',
+      who: 'University staff member',
+    },
+    {
+      quote:
+        'Right now it feels like so many apps are spyware… I’d definitely want it to not track my location unless it needs to.',
+      who: 'University student',
+    },
+    {
+      quote:
+        'Seeing when an issue was completed is important, so people know if it was fixed recently or if the problem has come back again.',
+      who: 'Community worker',
+    },
+    {
+      quote:
+        'If someone had really bad vision, I think you could safely put up the font size by like 10–20 points.',
+      who: 'University student',
+    },
+  ]}
+/>
+
+### What the survey added
+
+The survey confirmed what we heard in interviews, and showed us a gap we had to design for: almost
+everyone liked the idea, but far fewer would actually report.
+
+<Bars
+  percent
+  title="How safe people feel downtown"
+  note="Share of survey respondents."
+  items={[
+    { label: 'Feel safe during the day', n: 85, of: 100 },
+    { label: 'Feel safe at night', n: 40, of: 100 },
+  ]}
+/>
+
+<Bars
+  percent
+  title="What people would need from a reporting app"
+  note="Share of respondents who chose each feature."
+  items={[
+    { label: 'Reports go directly to the city', n: 72, of: 100 },
+    { label: 'Add a photo or video', n: 61, of: 100 },
+    { label: 'Track the status of my report', n: 61, of: 100 },
+    { label: 'Keep my identity confidential', n: 56, of: 100 },
+    { label: 'Make sure reports are accurate', n: 50, of: 100 },
+  ]}
+/>
+
+<Numbers
+  wide={false}
+  items={[
+    { value: '90%', label: 'Would use the app' },
+    { value: '60%', label: 'Would actually report a problem' },
+  ]}
+/>
+
+The concerns people named most were situations linked to homelessness (85%), threats of violence
+(67%) and dim lighting (67%). We took that seriously, and carefully. Following the client’s
+advice, we designed for safety and maintenance problems, not for reporting people.
+
+### Looking outward
+
+We compared six products people could already use, to learn what to borrow and what to avoid.
+
+<Benchmarks
+  items={[
+    {
+      name: 'Traffy Fondue (Thailand)',
+      lesson: 'Route reports automatically',
+      detail: 'Average resolution time fell from about two months to about two days.',
+    },
+    {
+      name: 'Van311 (Vancouver)',
+      lesson: 'Keep the photo step simple',
+      detail: 'A proven model, but rated 2.0 for clunky photos and a hard-to-use map.',
+    },
+    {
+      name: 'Citizen (US)',
+      lesson: 'Don’t spread fear',
+      detail: 'Real-time alerts caused panic, false reports and privacy worries.',
+    },
+    {
+      name: 'Local Facebook groups',
+      lesson: 'People already want to connect',
+      detail: 'Brantford groups have 10,000 to 52,000 members sharing what they see.',
+    },
+  ]}
+  platforms={['Van311', 'Traffy Fondue', 'Citizen', '311 Toronto', 'NYC 311', 'Facebook groups']}
+  note="Every product let people send a report. None of them closed the loop with proof of the fix in a shared space, and none were built for seniors or people with disabilities. That gap became the centre of our design."
+/>
+
+<Board
+  src="/cases/brant-forward/timeline/competitive-analysis.webp"
+  pdf="/cases/brant-forward/docs/competitive-analysis.pdf"
+  title="Competitive analysis board"
+  alt="Competitive analysis board comparing Brantforward with six products on reporting steps, accessibility, closing the report loop, live map, gamification, coverage and back-end tools."
+  caption="Our competitive analysis board. Open it to zoom in. Screenshots from Facebook groups are blurred to protect the people who posted them."
+/>
+
+<Section
+  id="insights"
+  number="04"
+  label="What we learned"
+  title="Five findings we could trust, and three insights"
+/>
+
+Before calling anything a finding, we checked that it showed up in more than one kind of evidence.
+This is how the methods agreed:
+
+<EvidenceMatrix
+  methods={['Interviews', 'Observation', 'Survey', 'Benchmarks', 'Testing']}
+  rows={[
+    {
+      finding: 'Reporting has to take seconds',
+      how: '“Just open the app, take a picture. Done.”; 311 Toronto’s 13+ steps; testers stumbled on the first steps.',
+      by: ['Interviews', 'Benchmarks', 'Testing'],
+    },
+    {
+      finding: 'People keep reporting only when they see results',
+      how: 'Interviewees asked for accountability; 61% want status tracking; testers asked to see resolved cases.',
+      by: ['Interviews', 'Survey', 'Testing'],
+    },
+    {
+      finding: 'Privacy decides whether people report at all',
+      how: '“So many apps are spyware”; 56% want confidentiality; testers asked for anonymous reports and manual addresses.',
+      by: ['Interviews', 'Survey', 'Testing'],
+    },
+    {
+      finding: 'Night is when downtown feels unsafe',
+      how: '40% feel safe at night against 85% by day; empty, dim streets in our night walks; dim lighting a top concern.',
+      by: ['Observation', 'Survey', 'Interviews'],
+    },
+    {
+      finding: 'Accessibility is missing everywhere',
+      how: 'Small default text in testing; requests for larger fonts; no competitor supported seniors or disabilities.',
+      by: ['Interviews', 'Benchmarks', 'Testing'],
+    },
+  ]}
+/>
+
+From that evidence, we wrote three personas, each with one insight that shaped the design:
+
+<Insights
+  items={[
+    {
+      who: 'University staff, 35–50',
+      title: 'Show me the city is listening.',
+      evidence:
+        'Low tech confidence but very community minded. Wants to see how many problems were reported and how many were fixed, and to add context in her own words.',
+      soWhat: 'Status on every report, community totals, and a free text field.',
+    },
+    {
+      who: 'University student, 16–23',
+      title: 'Let me control what I share.',
+      evidence:
+        'Comfortable with tech and keen to report maintenance issues, but sees many apps as spyware and wants larger text by default.',
+      soWhat: 'Location only when needed, manual address entry, and adjustable text size.',
+    },
+    {
+      who: 'Community worker, 22–30',
+      title: 'Let me check before I report.',
+      evidence:
+        'Direct and privacy aware. Wants to report anonymously when needed, and to know if an issue is already reported, fixed, or back again.',
+      soWhat: 'A live map of existing reports, an anonymous option, and a custom “Other” category.',
+    },
+  ]}
+/>
+
+Some needs pulled against each other, and we chose to design for the trade-off instead of picking a
+side:
+
+<Tensions
+  items={[
+    {
+      a: 'Speed',
+      b: 'accuracy',
+      note: 'Three quick steps, with location and required fields that keep reports useful to the city.',
+    },
+    {
+      a: 'Visibility',
+      b: 'privacy',
+      note: 'A public map builds trust; people still need to report anonymously.',
+    },
+    {
+      a: 'Safety',
+      b: 'dignity',
+      note: 'Report places and hazards, never people. Downtown belongs to everyone in it.',
+    },
+    {
+      a: 'Awareness',
+      b: 'fear',
+      note: 'Show what is happening without the panic-inducing alerts that hurt Citizen.',
+    },
+  ]}
+/>
+
+We also checked our own assumptions against the evidence, so we wouldn’t build on a hunch:
+
+<Assumptions
+  items={[
+    {
+      claim: 'People don’t report because they don’t care',
+      verdict: 'not supported',
+      note: '90% would use the app. The barriers were effort, silence and privacy.',
+    },
+    {
+      claim: 'Seeing results keeps people reporting',
+      verdict: 'supported',
+      note: 'Raised in interviews, 61% in the survey, and again in testing.',
+    },
+    {
+      claim: 'Everyone is comfortable sharing their location',
+      verdict: 'not supported',
+      note: 'Several people wanted to type an address instead.',
+    },
+    {
+      claim: 'An app alone can reach everyone downtown',
+      verdict: 'not supported',
+      note: 'Judges asked about older adults and people without smartphones.',
+    },
+    {
+      claim: 'A community feed will feel safe, not scary',
+      verdict: 'partly',
+      note: 'People valued it, but only with verified, calm updates and good moderation.',
+    },
+  ]}
+/>
+
+<Section
+  id="ideas"
+  number="05"
+  label="Ideas"
+  title="Three concepts, and the one the evidence pointed to"
+/>
+
+In our ideation session, each concept got a plain description, a problem statement, a solution
+overview and a check on impact and feasibility.
+
+<Concepts
+  items={[
+    {
+      name: 'Safe Map',
+      idea: 'A live map, like a traffic map, that shows safety and maintenance issues reported by the community, so people can see and share what is happening downtown.',
+      img: '/cases/brant-forward/concept-safe-map.webp',
+      alt: 'Sticky notes for the Safe Map concept: a digital map of real-time safety and maintenance information for residents, students, newcomers and visitors.',
+      verdict:
+        'Map data already exists, and it answered all three needs: speed, results and awareness.',
+      chosen: true,
+    },
+    {
+      name: 'Nightbus Service',
+      idea: 'A small bus at night for students and residents moving between campus and downtown, with a tracking app.',
+      img: '/cases/brant-forward/concept-nightbus.webp',
+      alt: 'Sticky notes for the Nightbus Service concept: a night minibus between campus and downtown for residents, students and visitors.',
+      verdict:
+        'Useful at night, but it depended on the city funding a bus and coordinating drivers.',
+    },
+    {
+      name: 'TechHawk Buddies',
+      idea: 'A volunteer skills program that matches newcomers and residents with tutors to learn new skills.',
+      img: '/cases/brant-forward/concept-techhawk.webp',
+      alt: 'Sticky notes for the TechHawk Buddies concept: a skills development program for students and residents.',
+      verdict: 'Low cost and kind, but further from the safety brief. Kept as a community idea.',
+    },
+  ]}
+/>
+
+The feedback on our first pitch was direct. Judges and classmates asked how we would keep reports
+from duplicating, how residents would know anything happened, and who the app would leave out. We
+answered each question in the next phase: a map that shows existing reports, a status on every
+report, and accessibility settings from the start.
+
+<Callout label="Why non-emergency only">
+  Emergency calls need real-time response and legal protocols managed by 911. Mixing them into a
+  community app could delay help when it matters most. So every screen that starts a report carries
+  the same reminder: “Please phone 9-1-1 if you need police, fire services, or have a medical
+  emergency.”
+</Callout>
+
+<Section id="solution" number="06" label="The solution" title="Check, report, follow up" />
+
+Brantforward connects the people who notice problems with the people who fix them. Residents check
+the map, report in three steps and follow their report to the end. City staff see everything in
+one dashboard.
+
+<ServiceFlow
+  steps={[
+    {
+      who: 'Resident',
+      what: 'Checks the live map for reports nearby',
+      tool: 'Home: map + events',
+      lane: 'worker',
+    },
+    {
+      who: 'Resident',
+      what: 'Supports an existing report, or makes a new one',
+      tool: 'Make a Report',
+      lane: 'worker',
+    },
+    {
+      who: 'Resident',
+      what: 'Takes a photo and adds details',
+      tool: 'Camera + report form',
+      lane: 'worker',
+    },
+    {
+      who: 'System',
+      what: 'Report is uploaded with its location',
+      tool: 'Status: Uploaded',
+      lane: 'system',
+    },
+    {
+      who: 'City staff',
+      what: 'Evaluates, assigns and updates the report',
+      tool: 'Admin dashboard',
+      lane: 'foundation',
+    },
+    {
+      who: 'Community',
+      what: 'Comments and confirms; trusted reporters earn badges',
+      tool: 'Community tab',
+      lane: 'donor',
+    },
+    {
+      who: 'Resident',
+      what: 'Gets notified until it’s resolved, or why it was declined',
+      tool: 'History + notifications',
+      lane: 'worker',
+    },
+  ]}
+/>
+
+<Figure
+  src="/cases/brant-forward/report-flow.webp"
+  alt="Three phone screens: the homepage with a live map of reports and a Make a Report button, the camera with a REPORT shutter button, and the report form with category, location, date, attachment, details and a report anonymously checkbox."
+  caption="Reporting in three steps. The map comes first, so people see what is already reported before adding a new one."
+  wide
+  width={2400}
+  height={1500}
+/>
+
+<FigureRow
+  items={[
+    {
+      src: '/cases/brant-forward/track.webp',
+      alt: 'My History with five reports labelled Uploaded, Evaluating, In Progress, Resolved and Declined, and a report detail with a progress bar, photos, support count and comments with trust badges.',
+      label: 'Follow up: every report has a status, from Uploaded to Resolved',
+    },
+    {
+      src: '/cases/brant-forward/settings.webp',
+      alt: 'Profile screen with dark mode, screen reader, voice command, language and text size settings, and a notifications panel listing updates on the user’s reports.',
+      label: 'Accessibility and notifications, built in from the start',
+    },
+  ]}
+  caption="Both are from our high-fidelity Figma prototype; links are at the top of this page. If a report is declined, the app tells people why and what they can do next."
+/>
+
+<KeyInsight label="Trust, in three badges">
+  Every account starts as “New”. Accounts with consistent, accurate reports become “Community
+  approved”, and those that pass official checks become “Officially approved”. People can see at a
+  glance which updates to trust.
+</KeyInsight>
+
+<Section
+  id="testing"
+  number="07"
+  label="Testing and iteration"
+  title="Testing turned one feature into a complete, inclusive app"
+/>
+
+We tested with the people who would live with the app: long-time residents, newcomers, students and
+community workers, across ages, tech comfort and cultures. Each round ended with a list of changes.
+
+<Numbers
+  items={[
+    { value: '7', label: 'Participants across ages, backgrounds and tech comfort' },
+    { value: '70–100%', label: 'Task completion across the four tasks' },
+    { value: '55–95', label: 'Efficiency score out of 100' },
+    { value: '4–15 min', label: 'Per think-aloud session' },
+  ]}
+/>
+
+<PullQuote
+  quote="Main workflow is easy once you understand; onboarding is key."
+  who="Event organizer in Brantford, after testing"
+/>
+
+<Changes
+  round="Round: low-fidelity prototype"
+  who="7 participants · 4 tasks · think-aloud"
+  items={[
+    {
+      heard: 'The client wanted people to track the progress of their reports.',
+      changed: 'Added push notification options and a report status that updates over time.',
+    },
+    {
+      heard: 'People wanted to see what their report would look like before sending it.',
+      changed: 'Added a report preview page, with an edit page to fix mistakes.',
+    },
+    {
+      heard: 'People wanted clearer signs of where they were in the process.',
+      changed: 'Added a progress bar to show each step of submitting.',
+    },
+    {
+      heard: 'People wanted to see which areas have the same problems again and again.',
+      changed: 'Added a “Recurring issues in this area” section to each report.',
+    },
+    {
+      heard: 'Some couldn’t find the submit button, and there was no back button.',
+      changed: 'Renamed “Complete” and “Finish” to “Submit”, and added Back and Close buttons.',
+    },
+    {
+      heard: 'Settings were hard to reach.',
+      changed: 'Moved settings into the bottom navigation, so accessibility is one tap away.',
+    },
+  ]}
+/>
+
+<Figure
+  src="/cases/brant-forward/iter-home.webp"
+  alt="The homepage across three versions: a low-fidelity map with one button, a mid-fidelity version with events and an emergency note, and the high-fidelity version with live report pins on the map."
+  caption="The homepage, from our pitch mockup to the tested high-fidelity design."
+  wide
+  width={2400}
+  height={1560}
+/>
+
+### Accessibility, privacy and culture
+
+Some of the most useful feedback was about who the app might leave out.
+
+<Changes
+  round="Round: inclusive design"
+  who="Same participants · feedback grouped by theme"
+  items={[
+    {
+      heard:
+        'Default text was too small; large text and high contrast helped people with low vision.',
+      changed: 'Added a text size slider, dark mode, a screen reader option and voice commands.',
+    },
+    {
+      heard: 'Worries about location tracking and digital privacy.',
+      changed:
+        'Kept automatic location, added “Select location manually”, and an anonymous option.',
+    },
+    {
+      heard:
+        'People who speak English as a second language wanted pictures, especially in history.',
+      changed: 'Added photos to every report and a language setting.',
+    },
+    {
+      heard: '“Wait, what does upvote mean?”',
+      changed: 'Replaced app jargon with plain words, like support and like.',
+    },
+  ]}
+/>
+
+<Figure
+  src="/cases/brant-forward/iter-report.webp"
+  alt="The report screen across three versions: a low-fidelity camera with a pop-up, a mid-fidelity form with required fields, and the high-fidelity form with clear error messages and an anonymous option."
+  caption="The report screen, from a pop-up to a clear form with error messages and an anonymous option."
+  wide
+  width={2400}
+  height={1560}
+/>
+
+### The questions we didn’t rush
+
+Not every finding had a quick fix. Three needed more research before we changed the workflow:
+
+<DataTable
+  caption="Feedback that needed more research"
+  head={['What we heard', 'Our plan']}
+  rows={[
+    [
+      'The homepage and the report tab overlapped.',
+      'Remove the report tab or turn it into a report details page, after more feedback.',
+    ],
+    [
+      'The community and history pages were confusing.',
+      'Find out whether the problem is the visual design or the information structure.',
+    ],
+    [
+      'What about older adults, or people without phones?',
+      'Explore kiosks and text-message reporting straight to the service centre.',
+    ],
+  ]}
+/>
+
+<Board
+  src="/cases/brant-forward/timeline/heuristic-evaluation.webp"
+  pdf="/cases/brant-forward/docs/heuristic-evaluation.pdf"
+  title="Heuristic evaluation board"
+  alt="Heuristic evaluation board: Nielsen’s 10 usability principles against report, live map, community hub, social comments and general features, with issues linked to screens."
+  caption="Our heuristic evaluation: every feature checked against Nielsen’s 10 principles. Open it to zoom in."
+/>
+
+<Section
+  id="handover"
+  number="08"
+  label="Handover"
+  title="Feasibility starts with what a city can run"
+/>
+
+A beautiful app a city can’t maintain helps nobody. So we asked an IT expert what it would take, and
+designed a dashboard for the staff who would receive the reports.
+
+<Figure
+  src="/cases/brant-forward/dashboard.webp"
+  alt="Admin dashboard on a laptop: total reports by week, reports by time of day, resolution rates for the top categories, most reported streets and reports this week."
+  caption="The admin dashboard: a live overview, real-time monitoring, status updates and the most reported streets, all in one place."
+  width={2000}
+  height={1400}
+/>
+
+<DataTable
+  caption="What the IT expert told us it would take"
+  head={['Question', 'Answer']}
+  rows={[
+    ['Who builds it?', '2–3 developers'],
+    ['How long?', 'About 6–8 weeks'],
+    ['Extra resources?', 'None beyond the team'],
+    ['What comes first?', 'Data handling and privacy rules'],
+    ['Who runs it after?', 'Someone to handle data and work with city teams'],
+  ]}
+/>
+
+### What we handed over
+
+We presented the final design to the Workforce Planning Board, the judges and our classmates: the
+mobile prototype, the dashboard, the research behind them and a plan for what comes next.
+
+<NextSteps
+  items={[
+    {
+      icon: 'shield',
+      title: 'Agree how data is handled',
+      text: 'Reach out to local authorities first, so privacy and data rules are settled before anything is built.',
+    },
+    {
+      icon: 'check',
+      title: 'Build and pilot',
+      text: 'Develop the app and dashboard, then release a pilot downtown and measure real reports and fixes.',
+    },
+    {
+      icon: 'database',
+      title: 'Connect to city systems',
+      text: 'Integrate with the city’s management system so reports route to the right team automatically.',
+    },
+    {
+      icon: 'heart',
+      title: 'Reach people without smartphones',
+      text: 'Research kiosks and text-message reporting for older adults and anyone who can’t use the app.',
+    },
+  ]}
+/>
+
+<Section id="reflection" number="09" label="Reflection" title="What I’m taking with me" />
+
+The honest outcome: we didn’t ship a product. We handed the client a tested design, a dashboard and
+a realistic plan. The real test, more problems reported and fixed, comes with a pilot. What I can
+stand behind is the reasoning: every decision traces back to something a person showed or told us.
+
+<Lessons
+  items={[
+    {
+      title: 'Listen for why people stop',
+      text: 'People didn’t lack motivation. They stopped because they never heard back. Designing the follow-up mattered as much as designing the report.',
+    },
+    {
+      title: 'Accessibility is not a final polish',
+      text: 'Testing with older residents and people with low vision changed our defaults, not just our settings page. It made the app better for everyone.',
+    },
+    {
+      title: 'Plain words win',
+      text: 'One question, “what does upvote mean?”, taught me more about our audience than any survey chart. Now I test labels as early as layouts.',
+    },
+    {
+      title: 'Design for the whole street',
+      text: 'The client reminded us that everyone downtown belongs there. Choosing to report places, not people, was a design decision and an ethical one.',
+    },
+  ]}
+/>
+
+**What I’d do differently.** I would test with older adults and people without smartphones from the
+first round, instead of waiting for the judges to ask, and run a second round of measured testing on
+the high-fidelity prototype, so our numbers reflect the final design.
+
+_Thank you to the Workforce Planning Board of Grand Erie, everyone in Brantford who shared their time
+with us, and my teammates in BrantPixel._

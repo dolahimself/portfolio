@@ -77,9 +77,9 @@ export interface CaseStudyMeta {
   status?: string
   /** Background tint behind the screens on the cover and hero. */
   tint?: string
-  /** A line shown before "What I owned", e.g. to credit the team. */
+  /** A line shown before "What I executed", e.g. to credit the team. */
   teamNote?: string
-  /** "What I owned": scope cards. */
+  /** "What I executed": scope cards. */
   owned?: Stat[]
   /** "Results": metric cards. Only numbers you can stand behind. */
   results?: Stat[]

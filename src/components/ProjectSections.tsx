@@ -3,7 +3,7 @@ import { ScreenImage } from './ScreenImage'
 
 const eyebrow = 'text-xs font-bold tracking-[0.14em] text-muted uppercase'
 
-/** A labelled row of stat cards ("What I owned", "Results"). */
+/** A labelled row of stat cards ("What I executed", "Results"). */
 export function StatCards({ title, stats }: { title: string; stats: Stat[] }) {
   return (
     <section aria-label={title}>

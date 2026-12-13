@@ -24,7 +24,12 @@ export function Section({
   title: string
 }) {
   return (
-    <header id={id} className="not-prose mt-24 scroll-mt-28 border-t border-line pt-10">
+    <header
+      id={id}
+      data-section-number={number}
+      data-section-label={label}
+      className="not-prose mt-24 scroll-mt-28 border-t border-line pt-10"
+    >
       <p className={`${eyebrow} text-accent`}>
         {number} · {label}
       </p>

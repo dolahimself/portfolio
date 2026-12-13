@@ -4,6 +4,7 @@ import { CaseSummary } from '../components/CaseSummary'
 import { VideoSummary } from '../components/case/CaseBlocks'
 import { ScreenGallery, StatCards, Workstreams } from '../components/ProjectSections'
 import { ScreenFan } from '../components/ScreenFan'
+import { SectionRail } from '../components/SectionRail'
 import { Icon } from '../components/case/icons'
 import { site } from '../content/site'
 import { caseStudies, getCaseStudy, getNextCaseStudy, metaLine } from '../lib/case-studies'
@@ -119,6 +120,8 @@ export function CaseStudyPage() {
           <ScreenGallery title="Screens" screens={screens} />
         </div>
       )}
+
+      <SectionRail watch={study.slug} />
 
       <div className="case-body prose prose-lg mt-12 max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-accent">
         <Content />

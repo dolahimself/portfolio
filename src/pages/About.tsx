@@ -41,14 +41,6 @@ export function About() {
             >
               Résumé (PDF)
             </a>
-            <a
-              href={site.cvUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full border border-ink px-5 py-2.5 text-ink hover:border-accent hover:text-accent"
-            >
-              Academic CV (PDF)
-            </a>
           </div>
         </article>
       </div>

@@ -14,9 +14,8 @@ export const site = {
   experience: [], // ['OmniRetail', 'Wilfrid Laurier University'],
   /** Square photo shown in the hero circle. */
   portrait: '/portrait.webp' as string | undefined,
-  // Drop the PDFs into /public with these names.
+  // Drop the résumé PDF into /public with this name.
   resumeUrl: '/resume.pdf',
-  cvUrl: '/cv.pdf',
   email: 'ddpopoola97@gmail.com',
   github: 'https://github.com/dolahimself',
   socials: {

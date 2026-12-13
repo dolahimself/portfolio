@@ -81,6 +81,8 @@ export interface CaseStudyMeta {
   teamNote?: string
   /** "What I executed": scope cards. */
   owned?: Stat[]
+  /** Tools I used, listed under "What I executed". */
+  tools?: string[]
   /** "Results": metric cards. Only numbers you can stand behind. */
   results?: Stat[]
   screens?: Screen[]

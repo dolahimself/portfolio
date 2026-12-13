@@ -68,6 +68,17 @@ owned:
   - { value: 'Synthesis', label: 'Affinity mapping, insights and assumption checks' }
   - { value: 'Design + build', label: 'Design and build of both working prototypes' }
   - { value: 'Feasibility', label: 'Mapped the solution to agency IT and costed the build' }
+tools:
+  [
+    Figma (design system),
+    Figma Make (low-high fidelity prototype),
+    Canva (presentations, whiteboarding and research boards),
+    Microsoft Teams (team and client collaboration),
+    Qualtrics (donor survey),
+    Google Forms (chatbot usability tests),
+    Microsoft Adaptive Cards (Teams chatbot),
+    Vercel (prototype hosting),
+  ]
 resultsLabel: Research at a glance
 results:
   - { value: '11', label: 'Stakeholder interviews' }
@@ -423,7 +434,7 @@ how it shaped the next step.
         {
           method: 'Semi-structured stakeholder interviews',
           kind: 'Qualitative',
-          how: 'Conversations guided by a short set of open questions, with the director (three meetings), the agency’s IT director and fundraising lead, a child protection worker in a co-creation session, and three donors: a community leader, a business sponsor and a funder from another organization. Each one was analyzed on its own affinity board, with a “so what” for every cluster.',
+          how: 'I ran semi-structured conversations guided by a short set of open questions, with the director (three meetings), the agency’s IT director and fundraising lead, a child protection worker in a co-creation session, and three donors: a community leader, a business sponsor and a funder from another organization. Each one was analyzed on its own affinity board, with a “so what” for every cluster.',
           artifact: {
             src: '/cases/cfsge/timeline/interviews-board.webp',
             pdf: '/cases/cfsge/docs/interviews.pdf',
@@ -558,7 +569,7 @@ how it shaped the next step.
         {
           method: 'Moderated usability testing, four rounds',
           kind: 'Mixed',
-          how: 'Think-aloud sessions with realistic tasks. A CFSGE manager tested the Desk at mid and high fidelity and rated each task 1–7 (SEQ). Three social workers and a supervisor tested the chatbot. Six readers reviewed three donor emails and rated their clarity and trust.',
+          how: 'I moderated think-aloud sessions with realistic tasks. A CFSGE manager tested the Desk at mid and high fidelity and rated each task 1–7 (SEQ). Three social workers and a supervisor tested the chatbot. Six readers reviewed three donor emails and rated their clarity and trust.',
           artifact: {
             src: '/cases/cfsge/timeline/usability-testing.webp',
             pdf: '/cases/cfsge/docs/usability-testing.pdf',
@@ -821,7 +832,7 @@ This is how the methods agreed:
   ]}
 />
 
-From that evidence, we wrote one insight for each group:
+From that evidence, I wrote one insight for each group:
 
 <Insights
   items={[
@@ -883,7 +894,7 @@ Some needs pulled against each other, and we chose to design for the trade-off i
   ]}
 />
 
-We also checked our own assumptions against the evidence, so we wouldn’t build on a hunch:
+I also checked our own assumptions against the evidence, so we wouldn’t build on a hunch:
 
 <Assumptions
   items={[
@@ -1033,6 +1044,9 @@ agency.
   ]}
 />
 
+I designed and built both tools as working prototypes, so people could test them on real screens
+instead of static mockups.
+
 <FigureRow
   items={[
     {
@@ -1064,8 +1078,8 @@ other studio teams also tested the Desk as fresh eyes. Every round ended with a 
 
 ### The Desk, with the person who would run it
 
-A CFSGE manager completed eight realistic tasks on the mid-fidelity Desk while thinking aloud. After
-each task she rated how easy it was on a 7-point scale. The average was **6.7 out of 7**, and her
+I moderated a session in which a CFSGE manager completed eight realistic tasks on the mid-fidelity
+Desk I had built, thinking aloud. After each task she rated how easy it was on a 7-point scale. The average was **6.7 out of 7**, and her
 reaction told us we were on the right track.
 
 <TaskResults
@@ -1148,11 +1162,22 @@ reaction told us we were on the right track.
   ]}
 />
 
+I made these changes in the Desk before the next round. Two of them, side by side:
+
+<Figure
+  src="/cases/cfsge/before-after-desk.webp"
+  alt="Two before-and-after pairs from the Bear Friends Desk. Privacy checklist: before, a list of tick boxes with a 0 of 4 checks complete bar; after, a read-only reference listing what the worker confirmed. Send step: before, a single Save draft button; after, Continue later and Approve and mark sent buttons."
+  caption="Before and after the mid-fidelity test. The user’s name is removed from the screens."
+  wide
+  width={2400}
+  height={1760}
+/>
+
 ### The chatbot, with social workers
 
 Three social workers and an agency supervisor tried to share a story between appointments, fix a
 draft that named a school, and share a professional reflection without inventing a family outcome.
-Their feedback was about respect, for their time and for families.
+Their feedback was about respect, for their time and for families, and I rebuilt the chatbot around it.
 
 <Changes
   round="Round: the Teams chatbot"

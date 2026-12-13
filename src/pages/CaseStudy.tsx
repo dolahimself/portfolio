@@ -83,7 +83,17 @@ export function CaseStudyPage() {
 
       {Boolean(study.owned?.length || study.results?.length) && (
         <div className={`${study.teamNote ? 'mt-6' : 'mt-12'} grid gap-10 md:grid-cols-2`}>
-          {study.owned?.length ? <StatCards title="What I executed" stats={study.owned} /> : null}
+          {study.owned?.length ? (
+            <div>
+              <StatCards title="What I executed" stats={study.owned} />
+              {study.tools?.length ? (
+                <p className="mt-4 text-sm leading-relaxed text-body">
+                  <span className="font-semibold text-ink">Tools I used: </span>
+                  {study.tools.join(' · ')}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
           {study.results?.length ? (
             <StatCards title={study.resultsLabel ?? 'Results'} stats={study.results} />
           ) : null}

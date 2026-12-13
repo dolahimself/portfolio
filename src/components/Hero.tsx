@@ -1,11 +1,11 @@
-import { Link } from "react-router";
-import { site } from "../content/site";
+import { Link } from 'react-router'
+import { site } from '../content/site'
 
 export function Hero() {
   const initials = site.name
-    .split(" ")
+    .split(' ')
     .map((part) => part[0])
-    .join("");
+    .join('')
 
   return (
     <section
@@ -48,7 +48,9 @@ export function Hero() {
           <img
             src={site.portrait}
             alt={`Portrait of ${site.name}`}
-            className="size-40 rounded-full object-cover grayscale md:size-44"
+            width={640}
+            height={640}
+            className="size-40 rounded-full object-cover md:size-44"
           />
         ) : (
           <div
@@ -60,5 +62,5 @@ export function Hero() {
         )}
       </div>
     </section>
-  );
+  )
 }

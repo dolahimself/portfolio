@@ -77,8 +77,10 @@ export function VideoSummary({
   return (
     <figure className="wide not-prose mt-12">
       <div className="overflow-hidden rounded-2xl bg-ink">
+        {/* Keyed by src: moving to another case study must load its own video, not keep the last one. */}
         {/* oxlint-disable-next-line jsx-a11y/media-has-caption -- captions are added when provided */}
         <video
+          key={src}
           controls
           preload="none"
           playsInline

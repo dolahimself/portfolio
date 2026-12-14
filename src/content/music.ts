@@ -38,7 +38,7 @@ export const topTen: Record<MusicTab, MusicPick[]> = {
     { title: 'Kellan Christopher Cragg', link: spotifyArtist('31ukhOt5qC5evJZZgopJuq') },
     { title: 'Seyi Vibez', link: spotifyArtist('4zmZ8lVLzGc84S4v2B1rLx') },
     { title: 'Llona', link: spotifyArtist('3hz0ZIs5SlEnlK0ML7FmNc') },
-    { title: 'Lawrence Oyor', link: spotifyArtist('5VjrwmzHaE5YI54qdzIoiI') },
+    { title: 'Black Sherif', link: spotifyArtist('2LiqbH7OhqP0yuaG8VL1wJ') },
     { title: 'Omah Lay', link: spotifyArtist('5yOvAmpIR7hVxiS6Ls5DPO') },
     { title: 'Jorja Smith', link: spotifyArtist('1CoZyIx7UvdxT5c8UkMzHd') },
     { title: 'The Lumineers', link: spotifyArtist('16oZKvXb6WkQlVAjwo2Wbg') },
@@ -47,4 +47,9 @@ export const topTen: Record<MusicTab, MusicPick[]> = {
   songs: [],
   // TODO: add your top 10 albums, e.g. { title: 'Work of Art', by: 'Asake' }
   albums: [],
+}
+
+/** One extra pick per tab, shown after the top 10 as a bonus. Leave a tab out to show none. */
+export const bonus: Partial<Record<MusicTab, MusicPick>> = {
+  artistes: { title: 'Lawrence Oyor', link: spotifyArtist('5VjrwmzHaE5YI54qdzIoiI') },
 }

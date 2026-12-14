@@ -8,7 +8,7 @@ export const site = {
   location: 'Ontario, Canada',
   credential: 'MSc UX Design, Wilfrid Laurier University',
   statement:
-    'I design, and I code. I love the space where curious designers and bold engineers work toward the same goal. I connect research, design and engineering to turn what we learn from people into products they enjoy using.',
+    'I design, and I code. I love the space where curious designers and bold engineers work toward the same goal. I connect research, design and engineering to turn what we learn from people into products they enjoy using. Away from work, you’ll usually find me with new music on, a sketchbook open, or planning my next trip.',
   availability: 'Open to UX research, UX design and design engineering roles',
   /** Shown under the statement, like client logos. TODO: swap for SVG logos in /public/logos. */
   experience: [], // ['OmniRetail', 'Wilfrid Laurier University'],

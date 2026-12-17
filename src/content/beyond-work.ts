@@ -14,12 +14,10 @@ export const beyondWork: BeyondWorkItem[] = [
   },
   {
     title: 'Drawing',
-    // TODO: write about drawing
-    text: 'A few words about what you like to draw, what you draw with, and when you make time for it.',
+    text: 'I discovered my love for drawing in high school, where I made exact copies of every diagram in my biology and technical drawing textbooks, and ended up drawing them for more than half of my class too. I write code for a living now, but drawing is what taught me to see the beauty in design.',
   },
   {
     title: 'Traveling',
-    // TODO: write about traveling
-    text: 'A few words about the places you have been, what you look for in a trip, and where you want to go next.',
+    text: 'From an early age, I loved experiencing ways of life outside my own. Living in Lagos, Nigeria, a city that never slows down, showed me how many different lives can share the same streets. Traveling is how I keep learning from them.',
   },
 ]
